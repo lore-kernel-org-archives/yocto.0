@@ -1,189 +1,132 @@
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1797.1796416973342578149
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4569.1796470561595195602
  for <yocto@lists.yoctoproject.org>;
- Fri, 04 Dec 2026 12:42:53 -0800
+ Sat, 05 Dec 2026 03:36:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=blCV+8tf;
- spf=pass (domain: gmail.com, ip: 74.125.224.46, mailfrom: alex.kiernan@gmail.com)
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-679aeeddc6bso1346489d50.2
-        for <yocto@lists.yoctoproject.org>; Fri, 04 Dec 2026 12:42:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796416972; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aE9+q82TZZ4cBAlqRDrDd1fn2aHMC7T1w2QgdZUC+qcQdyuy2LCOx+rL2DqOIaVrKA
-         /t91j3ZaxwkTfTBKeLljac5dJ9i86qbKIsqLp3UTN/Fnp54VS2U/PfFGBAoy0uRA0rNf
-         ZPeSHUFTy0jhgD+iwMlsFmlconqCt664ytupopT68SVhK6W9zA8rDXjDJm0L9SBqyr0d
-         LHdEUpjTXULzZuZJapPwm5oDwCN4HjfwpWYMGlSIucYy+fwH2MTczEuPlyfTtoEfSCYp
-         /BPyFN7/YyudvOFfDkL/b5a0gKWfGeQVu5MOvRCqNmjNkGItrEdM6TQHCfEBQycaAN6Y
-         7hxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=00s6J/cWXTYWiq6K4v4Y1RLpociYsvmmORcuxW0yaUQ=;
-        fh=becsXWfGkynz/7Gdbh0tHhcZk2VCUaVRvWDs0cs1Gyg=;
-        b=pQS4KgRdgKiD6iCSX1kcGDi25O93g0ufQEHy8jkg8UmhoGh7/O+r/MV0BwxbkVcVPt
-         3IseP/yMjVK6OLQjEGLpdhr6zkaxRDMzRhxy6iwwbAGVS749AMjRSC1/MiGKMd3280ei
-         w3/0t4UI+B8BHU4+Th1q3/NQmyluETfI+7w/XUOi8qByeGxNWc6EoUn4cws8Edh2eA9j
-         PIU6JiWJC1ahoTHbKqLqccX65F/Kyf2FFCJgPnH8K0NA+8GYhcnd0gjoEywDj98ba0kZ
-         JUa+1rYa+o0/jV8R3qDMEOhb99vs2zEEUEBzpnt8xtNYLN1seeX80c4GSLTBn5127TTq
-         PT4w==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=QjRdtBfY;
+ spf=pass (domain: gmail.com, ip: 209.85.221.47, mailfrom: decicco.raffaele@gmail.com)
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1512663f8f.0
+        for <yocto@lists.yoctoproject.org>; Sat, 05 Dec 2026 03:36:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796416972; x=1797021772; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=00s6J/cWXTYWiq6K4v4Y1RLpociYsvmmORcuxW0yaUQ=;
-        b=blCV+8tfli/gRZGIU3KnUlxUmoWVyurvY4atXenOFZSWeAvzMlD3UWTkqGoOYSwxYW
-         uZe0UMpfjjCzs7m8PstVy2jrLZCKsS2qDPba5S2aUAoJxhAwoRr6GiTLGBx2fQz8OHVd
-         dLsWH/9sd39Rj9vPCksxmcl8/ncd8lFIbYw/80Oxc4HJRAI5VgPwrcnqIr9tyNJYi2C8
-         fiTRNSzT7l/hX/9DQK78Re+7TgzPTre5xApvi9tscfCCoCwDScor2P7sWWXMWZXFvgHg
-         vwyl2PuYOSXRyHlhH/f52M7lPWvHnD/M5Gvi5rZie90+R1X/XUtAWgCQ0Aj3OhMQf0pP
-         JR3g==
+        d=gmail.com; s=20260707; t=1796470560; x=1797075360; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:subject:autocrypt:from
+         :content-language:to:user-agent:mime-version:date:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=CWGGiWWuSw6DZwm0CEUZntI5+Lzue7woZXMObmmBEtA=;
+        b=QjRdtBfYiWq12en4Wxd3drK4snNJbONcOm5JHdtq7K/4HaR93aRDNwGNJK5aHsBvv3
+         L7z7Rlm0N5/mA7XM1UpgPlHJhCmOkdcXn9wHjox8BujA81KB/x2Ya75xNH8v33VVsh5y
+         ldjpxmjul4JuN9e7/clCqxGnH8WLPdFDDahfk21XCUuyPQlgo5ef1iOGjX+cCUaog7Ew
+         wLM1cH586tXqLT3NKaIc/w7Ku0Tuqt5YjiKs+W5I5n4XnL6sRzoKTsMd+whmLzn9CMVn
+         GPg9uC5sYTGzL4+GUr16eytiBNLIdmfc5QD2Y3tNAJ37p+azdsrCyx9qy1gAKa0DyiBu
+         x5XQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796416972; x=1797021772;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796470560; x=1797075360;
+        h=content-transfer-encoding:content-type:subject:autocrypt:from
+         :content-language:to:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=00s6J/cWXTYWiq6K4v4Y1RLpociYsvmmORcuxW0yaUQ=;
-        b=jfb7tD4as67AAQMyyoDhCmsl4lW+vMMzgKqEHTNuHGC+zPhIj8B70PCfCKCanmsdQk
-         0QNs05LX1V03j2iomRjcewr4Akk9n7g2/g7jxNd1mjiKF+mK0ZE2BPshTAm29ACxpU8t
-         Ng53ksKQM3FmWYAby34l0BXtmAdJQrqRSUMSZWwpOOdFLsHuJMqkhxCG91EM4LfebTqe
-         O2i85hRrmgnDvlk+gIIivLelOInAaLAGKRKlaWJ97qw6+1SrIjgRmWAifHca6DfilcUU
-         DY+FjlKdeXgkBxdJhphZyxMHE9omw2eBa929Es5nZ4eZALWhrP+W83WCiano7Gq+ELvJ
-         G/mA==
-X-Gm-Message-State: AB4q+uEYMJAY/Z3CjeKI/B9G72kgzOQg1s70CnFKJuGwFddz1WUWL6kp
-	QFXD/VzBlPc8YbwEnry68w/wYmTCbMpo61kKdVq34fLL68ylWEVFpvbx7hCY06zpwVJb5Bm5+t3
-	k4KlQm2o6ufO3FSpGh7PDtp4vs4f5CqEFmQ==
-X-Gm-Gg: AZFdTZe/P50jaMcGNV8w0zM4I8peeIDj0bybV0c1fIhM5w/y0nGGnnhu4PcTzFDgpe9
-	QQMT7+Bv6IPNwbmXRpvOQNPjSp9Pc1IGuaZAyWUsckreG4hCYrxSDisUOHVUC5YRJvhkxSS3r6q
-	Cs4CIbl/zGeAGYPOrfhIA4qisjpnDlxZH6MeU3nZ5rJRm66ygqSjQYTh7pITm0THMKZ0PMT18sA
-	y6xtsTzsboZMiajmDf/rCGhHKYXwSiD4aKh5BLP8M+VSXGzpPI2urcHG0873LREwGMo9FJfxba/
-	CxNQzCChyN2Yz+JaF637+WWZMgscRDdlfeoi/Gbooil+tz/XHV9ttWwHY6M8eO7hp0F8d6mlk+G
-	DWD1YgMCPrF7g0ml1dSUFPNR2hvKCjQyYWAlMb4dKxuEkGnRpt25LVjbiHQQV0Uq7Fx/6Mh4EbW
-	PkoYn2LJqZb8U=
-X-Received: by 2002:a05:690e:438d:b0:67d:c61c:f422 with SMTP id
- 956f58d0204a3-67f7242c399mr835574d50.64.1796416972547; Fri, 04 Dec 2026
- 12:42:52 -0800 (PST)
+        bh=CWGGiWWuSw6DZwm0CEUZntI5+Lzue7woZXMObmmBEtA=;
+        b=zfxN3iN94zWa68rpWiGYcMO/XtBNN5fW14aAFlt0WwNMa6TTpO9nld/W9DijELsGaT
+         7k2ZIfIprT5oILEUrn3J+J9FmybxhNCcquos6ae9w9dOltrufQ6YNea0054mkP4hDWOu
+         sy4xSZ5v/v0OZEnqzdX7i0v0DdFV05aSGbQ57h6DzhGUA63gaYDpiIiTzTX3O8sMVZ+r
+         VyRsShhyJTyBOEILHV8MaKVWtIElG0wuSxItgiYpcqKWQyTzJmZ6AWF5iyLHalkYlroE
+         oU+0+dLoIrQGdyEXrA+tNe7fj3FrnK3W/A5ippnsQIiL1RMRbFtohGl/Iae4g8rXDhVi
+         +YcA==
+X-Gm-Message-State: APuU4Z81WBsvysV7ZtVdtA3iaDKqvIk105qrRSPNcMRblhKUklkyBklY
+	zeKFhC4vLrioghxqhXwNo9PYAfgSAZhuImM/fpUL3ntex58mREdTj0sQK9u9LQ==
+X-Gm-Gg: AZFdTZe2fTENehs9N8kVhghw/+txa+x5rKBBO5cBH9zM75yadmdFlfOXy0t1sgBgj9e
+	lO0jrXAxL2De055z/QJKApeEC3yNtmjwVl0WX2en1+lz49XmtJJgE1zlsSBsIvHH6AgWHKm0R9R
+	3ikljuaGUwcU5K5NERTRnoa6YQ3iq88kbhzY8WcCy+xCUrpfvJmE8gi4xMZMe89wqbDwC8DkKew
+	ukeJVO/WoglnSG5sM67O31rxE/LJ0ODSxM9qUw77KP5wpeDMsAX/hbQehfhXOiJVExD8UAHww9Z
+	O1KmuDgC8qofgx8QZ6uQbv0MRbU2Z3ZikfkJKX1SieNmsiiLwD0bSlYdwmMPGw0vzed8oTtD7G5
+	ga1GmvTZCaTfVVRe3dkFtXKIruDBPDtZST7yQbDyx1Y7jHjA6jRU1/+A4zbsEc/Vd+7YWfzPzsR
+	DAyQseIMJvplaTnKp4YeS1+9cQyM0Y1dhv0mAU0O4NsnRPn1M5MgloxsLoe69DppOsMu6v7bkog
+	FqZWPmywOAH05LJhirtiWWvAzKI525kOlBJ4uN5lnA2ddTk3NcnNGPm2mxF+XZgQ1cJ0CJECt/0
+	PxRxSVkN/Js+kLZlMlTz6aCa8OHTcdRePAY9BEMul8hLtaeuEOje7GKvTnU+0GaZbJ/8RbJD0M2
+	H8Gz+08Q3DXfodMKV
+X-Received: by 2002:a05:600c:8b11:b0:4a1:83f0:7c91 with SMTP id 5b1f17b1804b1-4bbeb8d0fbamr88079105e9.18.1796470560006;
+        Sat, 05 Dec 2026 03:36:00 -0800 (PST)
+Return-Path: <decicco.raffaele@gmail.com>
+Received: from [192.168.8.140] (93-33-29-169.ip42.fastwebnet.it. [93.33.29.169])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm213556605e9.1.2026.12.05.03.35.58
+        for <yocto@lists.yoctoproject.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 03:35:59 -0800 (PST)
+Message-ID: <2485b007-97ed-4391-95c3-c118f786a98b@gmail.com>
+Date: Sat, 5 Dec 2026 12:35:58 +0100
 MIME-Version: 1.0
-References: <df631858-03d4-9e73-fbdb-bd3a20c387fd@crashcourse.ca>
- <axKjSumMO5WG7lYe@nuoska> <4633ab73-6f30-2f04-cc05-6a5d6fed26d8@crashcourse.ca>
- <axKno2fIYxPkGh4a@nuoska> <961b95d4-92ed-d1e5-67e1-38ac092e0dde@crashcourse.ca>
-In-Reply-To: <961b95d4-92ed-d1e5-67e1-38ac092e0dde@crashcourse.ca>
-From: Alex Kiernan <alex.kiernan@gmail.com>
-Date: Fri, 4 Dec 2026 20:42:41 +0000
-X-Gm-Features: Aa3M54oZvkXLxIHVGaQ5-T6F-nIktOJkCNGOCJETnzOHCGLRqUELzR9Oq0r0SQw
-Message-ID: <CAO5Uq5RdrsajYNk7sCykGRv7NDWbxctjDBTupehsRAmBHWykAQ@mail.gmail.com>
-Subject: Re: [yocto] genericarm64: core-image-initramfs-boot-1.0-r0
- do_image_cpio: The initramfs size 370958(K) exceeds INITRAMFS_MAXSIZE: 350000(K)
-To: yocto@lists.yoctoproject.org, rpjday@crashcourse.ca
-Cc: mikko.rapeli@linaro.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+To: yocto@lists.yoctoproject.org
+Content-Language: it-IT, en-GB, en-US
+From: Raffaele de Cicco <decicco.raffaele@gmail.com>
+Autocrypt: addr=decicco.raffaele@gmail.com; keydata=
+ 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
+Subject: QCVECheckReport Tool
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 List-Id: <yocto.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Fri, 04 Dec 2026 20:42:57 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66829
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Sat, 05 Dec 2026 11:36:04 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66831
 
-On Fri, Dec 4, 2026 at 7:28=E2=80=AFPM Robert P. J. Day via yocto
-<rpjday=3Dcrashcourse.ca@lists.yoctoproject.org> wrote:
->
-> On Fri, 4 Dec 2026, Mikko Rapeli via yocto wrote:
->
-> > Hi,
-> >
-> > On Fri, Dec 04, 2026 at 06:32:08AM -0500, Robert P. J. Day wrote:
-> > > On Fri, 4 Dec 2026, Mikko Rapeli via yocto wrote:
-> > > > On Fri, Dec 04, 2026 at 05:23:51AM -0500, Robert P. J. Day via yoct=
-o wrote:
-> > > > >
-> > > > >   on my debian 13 system, building from scratch a genericarm64
-> > > > > core-image-minimal and got that error message. sure enough, in
-> > > > > genericarm64.conf, there is the line:
-> > > > >
-> > > > >   INITRAMFS_MAXSIZE =3D "350000"
-> > > > >
-> > > > > it seem awkward that that machine configuration sets that variabl=
-e not
-> > > > > large enough to even handle building for a core-image-minimal. sh=
-ould
-> > > > > that value be increased in the machine configuration file?
-> > > >
-> > > > This is actually not the core-image-minimal but the
-> > > > cire-image-initramfs-boot initrd restriction. We have automation
-> > > > building genericarm64 from master branch and also testing it on
-> > > > target HW but we have not seen this issue.
-> > > >
-> > > > What could be different in your environment? Something drastic in
-> > > > kernel config or additional dependencies which get pulled into
-> > > > initramfs rootfs too?
-> > >
-> > >   i'm looking into that now. AFAICT, i'm trying to build a stock
-> > > core-image-minimal with genericarm64, i don't think i'm selecting
-> > > anything out of the ordinary. i certainly haven't added (to my
-> > > knowledge) anything related to the initramfs-boot. i did select:
-> > >
-> > >   INIT_MANAGER =3D "systemd"
-> > >
-> > > but that should not have made a difference, correct? i will keep
-> > > looking. i am open to suggestions.
-> >
-> > That should not have such huge impact. poky-altcfg is using this
-> > and builds fine upstream.
-> >
-> > Something else in your build config is maybe changing
-> > MACHINE_EXTRA_RRECOMMENDS or runtime dependencies of other
-> > SW components to bring in more stuff.
-> >
-> > You can also check via buildhistory what gets pulled in
-> > and why.
->
->   OK, this is just weird. For a general site.conf for my builds, I
-> frequently use:
->
-> /// start
->
-> SCONF_VERSION =3D "1"
-> SOURCE_MIRROR_URL ?=3D "file:///home/rpjday/oe/tarballs/"
-> INHERIT +=3D "own-mirrors"
-> BB_GENERATE_MIRROR_TARBALLS =3D "1"
-> # BB_NO_NETWORK =3D "1"
-> # INIT_MANAGER =3D "sysvinit"
-> INIT_MANAGER =3D "systemd"
->
-> IMAGE_FEATURES:append =3D " \
->         package-management \
->         allow-empty-password \
->         allow-root-login \
->         empty-root-password \
-> "
->
-> /// end
->
->   Just for fun, I got rid of that "IMAGE_FEATURES:append" stuff and
-> tried again. And it worked. So I tried it a couple more times, and
-> it's entirely reproducible.
->
->   This does not seem intuitive.
->
+Hi All,
 
-When you include package-management the package database isn't
-stripped out of the image - I'd bet that's what blows your image out
-of its size budget.
+I'm a software developer and I have created a new tool to analyze CVE 
+Check reports in a human readable format.
+It's written in C++ with Qt framework.
+It can be used with each version of yocto CVE Check tool.
+It can import either the old report of CVE Check than the newer SBOM format.
 
-> rday
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#66828): https://lists.yoctoproject.org/g/yocto/messag=
-e/66828
-> Mute This Topic: https://lists.yoctoproject.org/mt/122588708/3618097
-> Group Owner: yocto+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/yocto/unsub [alex.kiernan@g=
-mail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
+You can find it on my github page:
+https://github.com/rdecicco/QCVECheckReport
 
+Please let me know whether you find some issues.
 
---=20
-Alex Kiernan
+Thank you
+Best regards
+
+Raffaele
+
+-- 
+Raffaele de Cicco
+eMail : decicco.raffaele@gmail.com
