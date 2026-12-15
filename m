@@ -1,185 +1,850 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.66])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.98129.1797335081498705612
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.103437.1797350499077437702
  for <yocto@lists.yoctoproject.org>;
- Tue, 15 Dec 2026 03:44:43 -0800
+ Tue, 15 Dec 2026 08:01:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=o+Bd0ZNr;
- spf=pass (domain: axis.com, ip: 52.101.65.66, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o6+lkS8+ACsNq4TayNJXZ//NcKEdEt94V8YIbTXQO5fJuSKtOc0wcC2rTqUvzR+GaFY+bPVewEcjcJnh2Pprm59mI71rPTTxOC8nPY2Fg88cc9ITyul5mh4zhLoWACI5n2suIGcJyZV4s2BurHPhgxYbvwWB4sP5Be4g2CGqPAGYOL4T6pi9nHrWljO46KgD6U4EKpEpUxOygbn+gmSBvPPYhwd5ap+VigDeyVn2Zg6aROgie3GC0mf8DQBRbVR2ZtF9mlslUQR0gbMeX0mY/Dnb2YRjtOs4Im7QUecfKAe3Kkgqf3v9syqkdc0WnFl9Qm4q365oNapnYE9RzVjdMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=79LXB3eIIflMrH5jFhDPOy9iDxPmDhG/ziQne8BBe10=;
- b=yqpPioAz8LyKNrrkqGup5fku48vp6JU3quCRcP9SJNROm/HD2Eq3FfSv46w/uk+kYDAvH6RtDm2FgHj/f0lkGtudYBF7Vt1QbLu2elijK6NNFICDkJMb4y5wvOvJBZ/yCNjmMULGlL5/K3IT3NrW3ESXjd152kxNWWpYnpomw3D3G+XimnCrGrySxqPgK3jHhyWViBtY9ThGpqnTuKoG2SGnMWAads+EhgwphVaXpzV4+smznl3ADJEAbHXweHNnZ6jM/C1D63dAKCmIMFccq/yv95qdKFkdz+SFtLkkdOXHIaTRcDNnkDwJsh/uylQDXeXP5rCV2Smfjw7Gpq09aw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=79LXB3eIIflMrH5jFhDPOy9iDxPmDhG/ziQne8BBe10=;
- b=o+Bd0ZNr7yGHZ1JcuhwapyOS9yBz79cgrEiRmU7VItA0e6+YyvxF1ObJQCUCXUhKR4w0t0oMasqS9hpdabJZtA9l3mOan4Ma9eVnnmyAi3Ykwd7tvx4yEyKPkFe8FpTFOFwJI/Jbe1/GDW35itjW2zbHt/PEuLEaFahjMopz+pY=
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com (2603:10a6:10:4a8::17)
- by AM9PR02MB6770.eurprd02.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 11:44:38 +0000
-Received: from DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd]) by DB5PR02MB10213.eurprd02.prod.outlook.com
- ([fe80::e5b6:b9a8:2a5d:e0cd%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 11:44:38 +0000
-From: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-To: "yocto@lists.yoctoproject.org" <yocto@lists.yoctoproject.org>,
-	"Priyadarshini.Babu@windriver.com" <Priyadarshini.Babu@windriver.com>
-Subject: RE: [yocto] [PATCH] dnf: drop bbappend and verify package revert
- patch
-Thread-Topic: [yocto] [PATCH] dnf: drop bbappend and verify package revert
- patch
-Thread-Index: AQHdiQlgJAD8Lj5kH0Wu0ohuru+ZmrdeAOLA
-Date: Tue, 15 Dec 2026 11:44:38 +0000
-Message-ID: <DB5PR02MB1021369D5415EFC8F5E81791FEF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
-References: <20261211004808.1650337-1-priyadarshini.babu@windriver.com>
-In-Reply-To: <20261211004808.1650337-1-priyadarshini.babu@windriver.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-x-ms-traffictypediagnostic: DB5PR02MB10213:EE_|AM9PR02MB6770:EE_
-x-ms-publictraffictype: Email
-client-request-id: d1701360-5cc3-4fcd-a8e2-a6d5f361f1c3
-request-id: f7f3486a-c13d-4dbb-4e20-08df5aa0ccb3
-x-ms-office365-filtering-correlation-id: f7f3486a-c13d-4dbb-4e20-08df5aa0ccb3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|10067099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261102123227099003|261028144727099003|261009223027099003|6133799003|56012099006|5023799004|11063799006;
-x-microsoft-antispam-message-info: Rs2IdJtZNmSgld77BRzKA7ooDT/9mzLOdS7Bajsv0mbc8O03ccy81qWqEiGR+mEOkedDVEbgwunFug4VYKMPSQLlVjYTU/OJtvqRbm4JXKMd5OSP8DWbuZPnhnHFu8Y89CJwDxTphEnSkkoPG5MqApbrIHrT962y5w5vUMw2b5qPWcbg9COfvf/u6Fe/Gf5f1/q1Cy9izr4Nxoom5rHHgRMYVAMsDlDnqMvrhNaahkFNSF42+fu2ZhPD6+0aH0UjL+Hp8OLwZYdfvYHZiMyHcWpTcpSWzx5k5KWTA6sFE6evsKXjbHIZ/M4e3BYdGNr4LhrAUXLHhs1sSnigtrsOjmFMb2HVGjcKnkrOFpc8G0wv63+iPHW9vDKub6+k3NkV5OjcMQu8r2OvL66nCpm7IGMotq2iJJ6DzalX0G9yM+8CpgTgaq5vbfwuRDo2xMLT7YcuzWE9Fhut1m61iw3P6QTV9CbaSDidiDWkisXv+Uv3nweJ6ih7VXdJhU8xfGvWJqE16gJ/u5nnqjrYak5bw73PALCoX8dOVkrdUOHE9T/GXJAv5tma6hs62fPblLCZJPnX0ym07Whd6RzVIfNSVBhWiGEsfeC46Ions0ZkFXKDWSbjPh037lI3WNrHpRG2c8C7ls4E3VCFtq8c/isxOFNLJtEsFhw1YibT5fglmrlQIR9ngvfsoqWwikgJqWHzcEzsAFzth3zsdI/5I3rj6tq5PV95vEUx/+i0bnptsDw=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?nYqWWYoGjo+SJUsjmCYiul6SBos/JzF+Yx7nDU8FRZv2AQxF+Lmt1beNHkTR?=
- =?us-ascii?Q?JL2Vfx+/IfhFirDOUbrC3lWj0kZYcGDeXkq+UWqX6vlMccVCvp2zraJrlp9F?=
- =?us-ascii?Q?06wLdqqRqiWpqzmWQ1+IG7mjzppcJQcbyJgXTk8a6JR7uVK+0RLUOEeHxV4m?=
- =?us-ascii?Q?wmI8RQSFGj9IYZIpXhKTUnG8K1lSMvcBfNUncV1alY2VArcO12lEyvBVUMiU?=
- =?us-ascii?Q?I1MvkNGynzeXbmRue5CUn2zFZF+UBPSEVuGrS6Lv5MkQ6DhBVZz4PH83i3qn?=
- =?us-ascii?Q?SDzq6WvO7mJCu+tS9S0ayz+gAFKzuPzDL0tIGxqP0hv6QR3LgvbLQT7cvKeY?=
- =?us-ascii?Q?C1o/O8Mg9cIpJcYFU77+8+21Lz/aiqJA4V4+9vdieBBpXTuu36fkkXjVBInP?=
- =?us-ascii?Q?LjhxKe4jGbQ7lbY7fQasgM6ZrA/v7jug09QC/Rvntsy+dYQMBDMMUlxNrxyG?=
- =?us-ascii?Q?B7ElHfNXnsmVzMDpND0pBo5i6zFsgjmwVrOdaynjsjAVlMq9F6Ks7I6QjPJ1?=
- =?us-ascii?Q?7JNEzb0KQNln8UTa9I+uDEx7OWAKwPY4BmKCAs9ALZjUzPkkGbSPyOCr+uR1?=
- =?us-ascii?Q?9lXiKcfCQvVfz74CPsBgbDEPbyycWWwk/Ej/OeFZzKJybzA7egBXtmzNeGwx?=
- =?us-ascii?Q?ypXmR/28TR3VEvYwUkjraMREQdHSKS3nTD+1TE9UH33pKYgpiXrHPJyPoqXp?=
- =?us-ascii?Q?mPfy1LWQMjlFNrW4q40VHsrHyXM7eYRJHewlxs50eCRsaSVXkWR8/MO9EBdS?=
- =?us-ascii?Q?lrVfZZQ1nM4I1WXS4dwXqFeFsQxDcscUHm4WYRLXvqJOMH58S34RMb5ckZiR?=
- =?us-ascii?Q?JF8FAkR+8g4s+0+juSDhoQmmxdmB4qF9hbrDH7gVeaniE5hA7RLQPqrb6oJl?=
- =?us-ascii?Q?csRr0ZyNzXrTbGT+MrDJJ5ekJrhthgCuhVU6AEijIkIniI2jyYCJNqlFlg9O?=
- =?us-ascii?Q?qW4b4DLUgraxhYTg636boKRrrgk7pQT7mUzhQvCA50E5gTyZbY+ESXX2AdsH?=
- =?us-ascii?Q?T3TswsMxIdEvSjrR1nJHkpKOyTM5DBWAyvDwGieFJ7OLYbVWZgsNs5tRZ4/H?=
- =?us-ascii?Q?sZwBJsKD0LoB2HbQyIbQ4RwrEZyl4v4B8ZnEhUUuVbALNB5lxUyIRqD+RzuU?=
- =?us-ascii?Q?OtF2d5WCwTAIjTGgqA8qgCvFRkHpPnDh5cs1haX/msuQTFLvEVE7c9ajdWFw?=
- =?us-ascii?Q?OgFO8jvT4gx5c2/36GtpbaD1JJASZUtVxwVjBFJpKIVoHyILjytkGDqlj/df?=
- =?us-ascii?Q?4QLsjhkdmQ59420d5OLRyL+HS7Kax1wTTKXIrri63anvenOyH/oATnX4Lo2T?=
- =?us-ascii?Q?UVlDCRN/L6Q81EuuBLtzgbdbMdeN2h/iJ7tRyu0MYXm3TuVF+auBeBwjetsb?=
- =?us-ascii?Q?LO9OZ/5XSsq7E/JyuGTg22oDUpKI/4E0jsXowm/NSf31DRmkFZDkJEfD7zWO?=
- =?us-ascii?Q?gpPC3Qx1OvxXAm194oWSoCqzdPAwZXF4gQ3hFalrfBe18IbeO1Fsr7nHFwhL?=
- =?us-ascii?Q?3U0xxJQmksFuHitzA02GvKU9ZnsND5U3+fRMsCLAxudyPQuCYq2VXiaMkgTW?=
- =?us-ascii?Q?D0jfcxDTkigVD/lK7xNEPmUofn/cG0Rqy8G77RKUodaObyA1F7SKlTfbwOKA?=
- =?us-ascii?Q?0s9eY5i64SdCjFuq73YgRpaiWOMGX7c7n/lb7hMVA2tB9DDOJB4X2oaimmHz?=
- =?us-ascii?Q?KbZqEbkMadxJVKngjdRqT1F7FEc=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=uXRrKKDF;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: sjolley.yp.pm@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so2186976eec.0
+        for <yocto@lists.yoctoproject.org>; Tue, 15 Dec 2026 08:01:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797350498; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LIXuCU+RR65JUW9XI+5Tn5VogUbZQh6sR7lY1fXSP0Dr7Ximn+SfH3TNdFFJ84p+Dw
+         g7beVRdWi7mvtKGvAgZUTO2WMcJIosiDXVq+F+uG6uGYT2BBryVzsQyHAtYUSixhxwpu
+         HWA5rfXG/fAmwQVlE/yhmHDlgcrfumxdorBjrJHlE+7Wnlq5tx3eeLi3aTicW3Wu8XLT
+         LjVUdS1RRXUIkipUYUbh7rz10O3dDkQgVdd586qFR6Vf4nNKSXvbiXGYcQMYsncQrhw7
+         xFDVoNEGBBfNAfSnzICzjm315vzTB+DdvkuXkcOvUmAgy2+RjB/z8q9/eAcDe65FkToJ
+         b+qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=YWKl4X0LzuMQ9I135PomZ78Fki/FrnFRuapaBnaFqeE=;
+        fh=o/Rz/wHjkEPQzjeT84wFAd2PuiZZ0xTjUSMI95g/gEc=;
+        b=nM+uVfB80ExNSzDn1Xat6hJuY2bqBou1V4JaCcqA46KRZmCm+Bug6I52CaS0Mi46Fw
+         RZTnRTk8hEUMKKHwFryoynQBXI3k0s02iHnODFexMggMwPpPAbYf7mN+rAxyNmFQyHAW
+         EpvNN3DgsTJVYwIhwCysr/+1X5kThfQbEqOlriIvVBsw8Lc1tgtXCFCvDo8bMOwn+gnO
+         vvMYMKKK3FuqTof7JpHcEScMqIIgt+1jcX7GjfBlAgJXMyKhP7oAzSqFk+06kA0y4Rpo
+         OHpgcVLgKJGit5hodKHsIpP117B7CjDnq5RoFkOGnlC7YPDKwP2ThxBfcy73HibRAzlM
+         LLTg==;
+        darn=lists.yoctoproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797350498; x=1797955298; darn=lists.yoctoproject.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YWKl4X0LzuMQ9I135PomZ78Fki/FrnFRuapaBnaFqeE=;
+        b=uXRrKKDFOYbVe0QtlvQaKEooEdDy8bsnX+8+Kn+9hu4uc5YLrW9N8sH8l0+oh6jc0O
+         VV1VdUWrAN5ODpDDcJGk7uzH/kzznQLd35Jjx1sh4HCZ4wU+ch6jTRaApp6UpY7WihMH
+         kIvFklHqg+5bT/9P389EGKHOzhZnatR5bdGJ7afH/Al1TvvgEKylwLgtLnmoweUY5Ury
+         v3r0MxpL45dMKuJt9HRNrYInIHjW2T6KgHExO2eof6Y0BBrHhTecq1KwKp7TYnt2tcJa
+         Z28NMuqXlwhccI8BvtqGUnhNEzlJ58kXzhE9wlpCMKW9muiLcFRtfFo/ki6SwU1rmWqq
+         eKFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797350498; x=1797955298;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YWKl4X0LzuMQ9I135PomZ78Fki/FrnFRuapaBnaFqeE=;
+        b=lfueOQpLlCu2MX0LPLZPtLvgAm2mTMycg1o8rPN6LEF3PIVBEAOPRUxAUGnvF/2K4g
+         /FPa0P6bY7AS3KTu119KdHzDeeAY2pbnzbGaQsW7aPsvyvVU0ydLe9AF04gKWU/5ruJm
+         hvmSyLZJfAA/IvUSuHtvmbxUv97yvmKKqvu/GzZJn6gxYoXfNpJ8cZJ7dmDfsHUca3CU
+         f8mImmbXTle69ajqEVoLI+pSyi4FTeb8cDw1ybgq64nL9wiUM/aN53PWLWOt26j22AZn
+         f5Ry/7o5xSFtTfaG1W69aWf+8lGNru266SimAl2JS+ld5h3XOwXQb8P8J0yeeo0TicMd
+         rtQw==
+X-Gm-Message-State: AB4q+uEcQhA2rhSxr6QFZaX7J4Gdk8vOgZFG872Nhp9xGsTuKVTP2HXd
+	ThApcNzgmN2VwEVM/H4Q6U51U9ISYWFKuVNrFhTTkae4A48mmFzQ9QUJIZT+gqyxD8pNF0UMr1S
+	a8wdrdzleD2cGvBOhOc6c5CCAxvPg+kIBzUaCxhk=
+X-Gm-Gg: AZFdTZe8rnwcjkwLRCPNntM4AVHjjXG3lVQeRFFlO6kDrztENe4QXklh0mssrKojpop
+	QVOXxhnyBgwBUW4SELa+rKsuaxLo7SMNdBvUCsCGbIH+V2aMrkqw9vxFQHQqyZEDAxOB/okwVvV
+	OfzGMbtCk6T1VL7JDunH9Lnz4sIeDJKjOL4i/F3i/f7MJaKFE2Qn2zeyw39CkLbr8V+7Yj+hBan
+	TER3ZvUNA8zbJARiqrCLUhcXhvlSv0qG0Hlkx/RRMXUemNrGoBwk/TBGdd51crhERdNwc91V1w6
+	JaLHPyCeITXfktT2Bwpx1af31xz88p1EmCcauLQF8rK2y1wuDPpba9zhC9JmB0z3Z8Yb2G68KP2
+	yCqmFOq94LizwvDR6C2XFPesVN1P1DhgFC0xRCKr/H156Bk2UDmuhDpGjNcbZC8kFxBdmSEP54z
+	eQRo/zKQeemCqhAcyEsHLFsPe2oRxhLOa61tKuWPcLWsDVQfVEvjAxrTmem7fQcKRNo1hzsfKS5
+	NTb1vMLBkJbuQDoxh/L3nyRpuaOqd8UtqsIkvndRDI8NCpoNMZRVK+v02Wu77pEwDgiuD8LmmG2
+	9lRHtfBKoc/4d2DBAhNXmdGZAwLz6fF9ZPY8HIL5s5M=
+X-Received: by 2002:a05:7300:2d08:b0:387:4b50:f0e7 with SMTP id
+ 5a478bee46e88-389fc97c606mr13118785eec.32.1797350496906; Tue, 15 Dec 2026
+ 08:01:36 -0800 (PST)
 MIME-Version: 1.0
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DB5PR02MB10213.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7f3486a-c13d-4dbb-4e20-08df5aa0ccb3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:44:38.5379
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: cBzjgmJ+x09bx3Fqdty7qitF76uZcXIXhLtlaOA1vLZ4J2cF/5TeRQUV4icys5AK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR02MB6770
+From: Stephen K Jolley <sjolley.yp.pm@gmail.com>
+Date: Tue, 15 Dec 2026 09:01:25 -0700
+X-Gm-Features: Aa3M54rBGMap1CVbQsy8XDHP_IecQo3KOXkU8lT180742ezNYobywCXmJl01PAo
+Message-ID: <CAK5yBb_ZQ3NznHnk6gvExXAact+JYB+SuohRrspPtKdN86by=w@mail.gmail.com>
+Subject: Yocto Project Status 15 December 2026 (WW51)
+To: Yocto-mailing-list <yocto@lists.yoctoproject.org>, 
+	",openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, 
+	yocto-status@lists.yoctoproject.org
+Content-Type: multipart/alternative; boundary="000000000000e7b2430662ae453b"
 List-Id: <yocto.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Tue, 15 Dec 2026 11:44:46 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66844
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Tue, 15 Dec 2026 16:01:44 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66845
 
-> -----Original Message-----
-> From: Babu, Priyadarshini via yocto <Priyadarshini.Babu=3Dwindriver.com@l=
-ists.yoctoproject.org>
-> Sent: den 11 december 2026 01:48
-> To: yocto@lists.yoctoproject.org
-> Cc: Priyadarshini Babu <priyadarshini.babu@windriver.com>
-> Subject: [yocto] [PATCH] dnf: drop bbappend and verify package revert pat=
-ch
->=20
-> oe-core now ships dnf5, which has no dnf/base.py, so the dnf4
-> revert patch fails in do_patch and breaks all anaconda builds.
-> The revert targets dnf4's Base._verify_transaction and has no dnf5
-> equivalent, so remove the bbappend and the patch.
->=20
-> Upstream-Status: Inappropriate [oe specific]
->=20
-> Signed-off-by: Priyadarshini Babu <priyadarshini.babu@windriver.com>
-> ---
->  ...t-print-Verify-package-RhBug-1908253.patch | 29 -------------------
->  recipes-devtools/dnf/dnf_%.bbappend           |  3 --
->  2 files changed, 32 deletions(-)
->  delete mode 100644 recipes-devtools/dnf/dnf/0001-Revert-Does-not-print-V=
-erify-package-RhBug-1908253.patch
->  delete mode 100644 recipes-devtools/dnf/dnf_%.bbappend
->=20
-> diff --git a/recipes-devtools/dnf/dnf/0001-Revert-Does-not-print-Verify-p=
-ackage-RhBug-1908253.patch b/recipes-devtools/dnf/dnf/0001-Revert-Does-not-=
-print-Verify-package-RhBug-1908253.patch
-> deleted file mode 100644
-> index 7e6093c..0000000
-> --- a/recipes-devtools/dnf/dnf/0001-Revert-Does-not-print-Verify-package-=
-RhBug-1908253.patch
-> +++ /dev/null
-> @@ -1,29 +0,0 @@
-> -Revert "Does not print Verify: package (RhBug:1908253)"
-> -
-> -This reverts commit b2acddd4f6fda369a7f2f1656a7cd646c3423f60.
-> -
-> -Invoke verify function is still required by anaconda, so add it back.
-> -
-> -Upstream-Status: Inappropriate [oe specific]
-> -
-> -Signed-off-by: Kai Kang <kai.kang@windriver.com>
-> ----
-> - dnf/base.py | 2 +-
-> - 1 file changed, 1 insertion(+), 1 deletion(-)
-> -
-> -diff --git a/dnf/base.py b/dnf/base.py
-> -index a6b35746..7ab81240 100644
-> ---- a/dnf/base.py
-> -+++ b/dnf/base.py
-> -@@ -1179,7 +1179,7 @@ class Base(object):
-> -
-> -         # sync up what just happened versus what is in the rpmdb
-> -         if not self._ts.isTsFlagSet(rpm.RPMTRANS_FLAG_TEST):
-> --            self._verify_transaction()
-> -+            self._verify_transaction(cb.verify_tsi_package)
-> -
-> -         return tid
-> -
-> ---
-> -2.34.1
-> -
-> diff --git a/recipes-devtools/dnf/dnf_%.bbappend b/recipes-
-> devtools/dnf/dnf_%.bbappend
-> deleted file mode 100644
-> index 42e817d..0000000
-> --- a/recipes-devtools/dnf/dnf_%.bbappend
-> +++ /dev/null
-> @@ -1,3 +0,0 @@
-> -FILESEXTRAPATHS:prepend :=3D "${THISDIR}/${PN}:"
-> -
-> -SRC_URI:append:anaconda =3D " file://0001-Revert-Does-not-print-Verify-p=
-ackage-RhBug-1908253.patch"
-> --
-> 2.53.0
+--000000000000e7b2430662ae453b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Which repository is this for?
+Current Dev Position: YP 6.2 M2 - Development
 
-//Peter
+Next Deadline: YP 6.2 M2 Build Date w/c 2027-01-18
 
+Next Team Meetings:
+
+   -
+
+   Bug Triage meeting - Thursday 17th  Dec. 7:30am PDT
+   -
+
+   Weekly Project Engineering Sync  - Tuesday 15th Dec. 8am PDT (
+   https://zoom.us/j/990892712?pwd=3DcHU1MjhoM2x6ck81bkcrYjRrcmJsUT09)
+   <https://zoom.us/j/990892712>
+   -
+
+   Yocto Project Patch Review - Thursday 17th Dec. 10am GMT and Monday 4th
+   Jan.. 9am PDT (
+   https://zoom.us/j/97762397148?pwd=3D1xk0iC9hp9SjEonaTaONwTb6iWry4Eb.1)
+
+
+Project data dashboard: https://dashboard.yoctoproject.org/
+
+Key Status/Updates:
+
+   -
+
+   YP 5.0.22 is due to release
+   -
+
+   YP 6.2 M1 is in QA
+   -
+
+   We have merged boolean type support to BitBake. This will require
+   metadata changes to use the new True/False values, particularly for task
+   flags. A list of the variables/flags is in this email, along with a grep
+   command which shows variables which potentially changed:
+
+https://lists.openembedded.org/g/openembedded-architecture/message/2526
+
+Layers are in the process of updating, we decided to do this now rather
+than any closer to the holidays or delaying until January.
+
+   -
+
+   The layer changes have merged. Layers are in the process of adapting to
+   the changes. The commit message for the change and the manuals have been
+   updated with details of the changes needed.
+   -
+
+   RECIPE_HOSTTOOLS support has been merged.
+   -
+
+   An initial set of improvements and fixes have merged for
+   yocto-check-layer, this may catch some layer errors which were previousl=
+y
+   missed
+   -
+
+   We have replaced pulseaudio (which is now dormant upstream) with
+   pipewire and wireplumber, with recipes moved from meta-oe into OE-Core.
+   -
+
+   We continue to work through removal of the zip & unzip recipes.
+   Replacement functionality can be provided by the bsdtar program from
+   libarchive.
+   -
+
+   The recent Yocto Project Summit was a big success. Thanks to everyone
+   who submitted, presented, helped organise or attended, we couldn=E2=80=
+=99t do it
+   without all of you!
+   -
+
+   The project will be taking a two week break from Monday 21st December,
+   regular meetings will resume on Monday 4th January. Patch review, bug
+   triage and weekly tech calls are cancelled for these two weeks. The next
+   weekly status email will be on Tuesday 5th January.
+
+
+Want to contribute? We would appreciate help with the following areas:
+
+   -
+
+   We have several open issues for pseudo and limited maintainer time to
+   work on them. Help from someone familiar with systems programming in C
+   would be greatly appreciated.
+   https://bugzilla.yoctoproject.org/buglist.cgi?list_id=3D661406&priority=
+=3DHigh&priority=3DMedium%2B&product=3DPseudo&query_format=3Dadvanced&resol=
+ution=3D---
+   -
+
+   There are a large number of intermittent failures on our autobuilder,
+   any help with investigating, reproducing or solving these issues would b=
+e
+   welcome! https://valkyrie.yocto.io/pub/non-release/abint/
+   -
+
+   Many recipes in openembedded-core would benefit from a new recipe
+   maintainer. Please look at
+   https://git.openembedded.org/openembedded-core/tree/meta/conf/distro/inc=
+lude/maintainers.inc
+   and see if you can adopt any of the unassigned recipes.
+   -
+
+   For more ways to contribute, see
+   https://docs.google.com/document/d/18oxKWxLorfF813h82mK6yKTIHeBp_-9owFuC=
+WbzgjOk/edit?usp=3Dsharing
+
+
+New to the project?
+
+   -
+
+   We have a list of issues we think are good places to start contributing:
+   https://bugzilla.yoctoproject.org/buglist.cgi?quicksearch=3DNEWCOMER
+
+
+Tracking Metrics:
+
+   -
+
+   WDD 2520 (last week 2587) (
+   https://wiki.yoctoproject.org/charts/combo.html)
+   -
+
+   OE-Core/Poky Patch Metrics
+   -
+
+      Total found: 1066 (last week 1088)
+      -
+
+      Patches in the Pending State: 136 (13%) [last week 137 (13%)]
+      -
+
+      https://valkyrie.yocto.io/pub/non-release/patchmetrics/
+
+
+Upcoming development releases
+
+   -
+
+   YP 6.2 M1 is in QA.
+   -
+
+      Release Date w/c 2026-12-14
+      -
+
+   YP 6.2 M2
+   -
+
+      Build Date w/c 2027-01-18
+      -
+
+      Release Date w/c 2027-02-01
+      -
+
+   YP 6.2 M3
+   -
+
+      Build Date w/c 2027-03-01
+      -
+
+      Release Date w/c 2027-03-15
+      -
+
+   YP 6.2.0
+   -
+
+      Build Date w/c 2027-04-26
+      -
+
+      Release Date w/c 2027-05-03
+
+
+Upcoming dot releases:
+
+   -
+
+   YP 5.0.22 is pending release.
+   -
+
+      Release Date w/c 2026-12-07
+      -
+
+   YP 6.1.2
+   -
+
+      Build Date w/c 2026-12-21
+      -
+
+      Release Date w/c 2027-01-04
+      -
+
+   YP 6.0.6
+   -
+
+      Build Date w/c 2027-01-04
+      -
+
+      Release Date w/c 2027-01-18
+      -
+
+   YP 5.0.23
+   -
+
+      Build Date w/c 2027-01-11
+      -
+
+      Release Date w/c 2027-01-25
+      -
+
+   For future release dates, see
+   https://wiki.yoctoproject.org/wiki/Release_calendar
+
+
+The Yocto Project=E2=80=99s technical governance is through its Technical S=
+teering
+Committee, more information is available at:
+
+https://wiki.yoctoproject.org/wiki/TSC
+
+The Status reports are stored on the wiki at:
+https://wiki.yoctoproject.org/wiki/Weekly_Status
+
+[If anyone has suggestions for other information you=E2=80=99d like to see =
+on this
+weekly status update, let us know!]
+
+Thanks,
+
+
+
+*Stephen K. Jolley*
+
+*Yocto Project Program Manager*
+
+(    *Cell*:                (208) 244-4460
+
+* *Email*:                 *s
+<stephen.k.jolley@intel.com>jolley.yp.pm@gmail.com <jolley.yp.pm@gmail.com>=
+*
+
+--000000000000e7b2430662ae453b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><span id=3D"gmail-docs-internal-guid-1f06629c-7fff-cd=
+66-1992-3d34599c2347"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0=
+pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-family:Arial,sans-=
+serif;color:rgb(0,0,0);background-color:transparent;font-variant:normal;ver=
+tical-align:baseline;white-space:pre-wrap">Current Dev Position: YP 6.2 M2 =
+- Development</span></p><p dir=3D"ltr" style=3D"line-height:1.38;margin-top=
+:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-family:Arial,san=
+s-serif;color:rgb(0,0,0);background-color:transparent;font-variant:normal;v=
+ertical-align:baseline;white-space:pre-wrap">Next Deadline: YP 6.2 M2 </spa=
+n><span style=3D"font-size:11pt;font-family:Arial,sans-serif;font-variant:n=
+ormal;vertical-align:baseline;white-space:pre-wrap">Build Date w/c </span><=
+span style=3D"font-size:11pt;font-family:Arial,sans-serif;background-color:=
+transparent;font-variant:normal;vertical-align:baseline;white-space:pre-wra=
+p">2027-01-18</span></p><br><p dir=3D"ltr" style=3D"line-height:1.38;margin=
+-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-family:Arial=
+,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant:norm=
+al;vertical-align:baseline;white-space:pre-wrap">Next Team Meetings:</span>=
+</p><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" style=3D=
+"list-style-type:disc;font-size:9.5pt;font-family:Arial,sans-serif;color:rg=
+b(0,0,0);background-color:transparent;font-variant:normal;vertical-align:ba=
+seline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top=
+:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt=
+;background-color:transparent;font-variant:normal;vertical-align:baseline;w=
+hite-space:pre-wrap">Bug Triage meeting - Thursday 17th=C2=A0 Dec. 7:30am P=
+DT=C2=A0</span></p></li><li dir=3D"ltr" style=3D"list-style-type:disc;font-=
+size:9.5pt;font-family:Arial,sans-serif;color:rgb(0,0,0);background-color:t=
+ransparent;font-variant:normal;vertical-align:baseline;white-space:pre"><p =
+dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" rol=
+e=3D"presentation"><span style=3D"font-size:11pt;background-color:transpare=
+nt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Weekly=
+ Project Engineering Sync=C2=A0 - Tuesday 15th Dec. 8am PDT (</span><a href=
+=3D"https://zoom.us/j/990892712?pwd=3DcHU1MjhoM2x6ck81bkcrYjRrcmJsUT09" sty=
+le=3D"text-decoration:none"><span style=3D"font-size:11pt;background-color:=
+transparent;font-variant:normal;text-decoration:underline;vertical-align:ba=
+seline;white-space:pre-wrap">https://zoom.us/j/990892712?pwd=3DcHU1MjhoM2x6=
+ck81bkcrYjRrcmJsUT09</span></a><a href=3D"https://zoom.us/j/990892712" styl=
+e=3D"text-decoration:none"><span style=3D"font-size:11pt;background-color:t=
+ransparent;font-variant:normal;text-decoration:underline;vertical-align:bas=
+eline;white-space:pre-wrap">)</span></a></p></li><li dir=3D"ltr" style=3D"l=
+ist-style-type:disc;font-size:9.5pt;font-family:Arial,sans-serif;color:rgb(=
+0,0,0);background-color:transparent;font-variant:normal;vertical-align:base=
+line;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0=
+pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;b=
+ackground-color:transparent;font-variant:normal;vertical-align:baseline;whi=
+te-space:pre-wrap">Yocto Project Patch Review - Thursday 17th Dec. 10am GMT=
+ and Monday 4th Jan.. 9am PDT (</span><a href=3D"https://zoom.us/j/97762397=
+148?pwd=3D1xk0iC9hp9SjEonaTaONwTb6iWry4Eb.1" style=3D"text-decoration:none"=
+><span style=3D"font-size:11pt;background-color:transparent;font-variant:no=
+rmal;text-decoration:underline;vertical-align:baseline;white-space:pre-wrap=
+">https://zoom.us/j/97762397148?pwd=3D1xk0iC9hp9SjEonaTaONwTb6iWry4Eb.1</sp=
+an></a><span style=3D"font-size:11pt;background-color:transparent;font-vari=
+ant:normal;vertical-align:baseline;white-space:pre-wrap">)</span></p></li><=
+/ul><br><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bott=
+om:0pt"><span style=3D"font-size:11pt;font-family:Arial,sans-serif;color:rg=
+b(0,0,0);background-color:transparent;font-variant:normal;vertical-align:ba=
+seline;white-space:pre-wrap">Project data dashboard: </span><a href=3D"http=
+s://dashboard.yoctoproject.org/" style=3D"text-decoration:none"><span style=
+=3D"font-size:11pt;font-family:Arial,sans-serif;background-color:transparen=
+t;font-variant:normal;text-decoration:underline;vertical-align:baseline;whi=
+te-space:pre-wrap">https://dashboard.yoctoproject.org/</span></a><span styl=
+e=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);backgroun=
+d-color:transparent;font-variant:normal;vertical-align:baseline;white-space=
+:pre-wrap">=C2=A0</span></p><br><p dir=3D"ltr" style=3D"line-height:1.38;ma=
+rgin-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-family:A=
+rial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant:=
+normal;vertical-align:baseline;white-space:pre-wrap">Key Status/Updates:</s=
+pan></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" styl=
+e=3D"list-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;color=
+:rgb(0,0,0);background-color:transparent;font-variant:normal;vertical-align=
+:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-=
+top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:1=
+1pt;background-color:transparent;font-variant:normal;vertical-align:baselin=
+e;white-space:pre-wrap">YP 5.0.22 is due to release</span></p></li><li dir=
+=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial,san=
+s-serif;color:rgb(0,0,0);background-color:transparent;font-variant:normal;v=
+ertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height=
+:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=
+=3D"font-size:11pt;background-color:transparent;font-variant:normal;vertica=
+l-align:baseline;white-space:pre-wrap">YP 6.2 M1 is in QA</span></p></li><l=
+i dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Aria=
+l,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant:nor=
+mal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-h=
+eight:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span st=
+yle=3D"font-size:11pt;background-color:transparent;font-variant:normal;vert=
+ical-align:baseline;white-space:pre-wrap">We have merged boolean type suppo=
+rt to BitBake. This will require metadata changes to use the new True/False=
+ values, particularly for task flags. A list of the variables/flags is in t=
+his email, along with a grep command which shows variables which potentiall=
+y changed:</span></p></li></ul><p dir=3D"ltr" style=3D"line-height:1.38;mar=
+gin-left:36pt;margin-top:0pt;margin-bottom:0pt"><a href=3D"https://lists.op=
+enembedded.org/g/openembedded-architecture/message/2526" style=3D"text-deco=
+ration:none"><span style=3D"font-size:11pt;font-family:Arial,sans-serif;bac=
+kground-color:transparent;font-variant:normal;text-decoration:underline;ver=
+tical-align:baseline;white-space:pre-wrap">https://lists.openembedded.org/g=
+/openembedded-architecture/message/2526</span></a></p><p dir=3D"ltr" style=
+=3D"line-height:1.38;margin-left:36pt;margin-top:0pt;margin-bottom:0pt"><sp=
+an style=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);ba=
+ckground-color:transparent;font-variant:normal;vertical-align:baseline;whit=
+e-space:pre-wrap">Layers are in the process of updating, we decided to do t=
+his now rather than any closer to the holidays or delaying until January.</=
+span></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" sty=
+le=3D"list-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;colo=
+r:rgb(0,0,0);background-color:transparent;font-variant:normal;vertical-alig=
+n:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin=
+-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:=
+11pt;background-color:transparent;font-variant:normal;vertical-align:baseli=
+ne;white-space:pre-wrap">The layer changes have merged. Layers are in the p=
+rocess of adapting to the changes. The commit message for the change and th=
+e manuals have been updated with details of the changes needed.</span></p><=
+/li><li dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-famil=
+y:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-varia=
+nt:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"=
+line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><s=
+pan style=3D"font-size:11pt;background-color:transparent;font-variant:norma=
+l;vertical-align:baseline;white-space:pre-wrap">RECIPE_HOSTTOOLS support ha=
+s been merged.</span></p></li><li dir=3D"ltr" style=3D"list-style-type:disc=
+;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);background-co=
+lor:transparent;font-variant:normal;vertical-align:baseline;white-space:pre=
+"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt=
+" role=3D"presentation"><span style=3D"font-size:11pt;background-color:tran=
+sparent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">A=
+n initial set of improvements and fixes have merged for yocto-check-layer, =
+this may catch some layer errors which were previously missed</span></p></l=
+i><li dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:=
+Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant=
+:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"li=
+ne-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><spa=
+n style=3D"font-size:11pt;background-color:transparent;font-variant:normal;=
+vertical-align:baseline;white-space:pre-wrap">We have replaced pulseaudio (=
+which is now dormant upstream) with pipewire and wireplumber, with recipes =
+moved from meta-oe into OE-Core.</span></p></li><li dir=3D"ltr" style=3D"li=
+st-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,=
+0,0);background-color:transparent;font-variant:normal;vertical-align:baseli=
+ne;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt=
+;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;bac=
+kground-color:transparent;font-variant:normal;vertical-align:baseline;white=
+-space:pre-wrap">We continue to work through removal of the zip &amp; unzip=
+ recipes. Replacement functionality can be provided by the bsdtar program f=
+rom libarchive.</span></p></li><li dir=3D"ltr" style=3D"list-style-type:dis=
+c;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);background-c=
+olor:transparent;font-variant:normal;vertical-align:baseline;white-space:pr=
+e"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0p=
+t" role=3D"presentation"><span style=3D"font-size:11pt;background-color:tra=
+nsparent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">=
+The recent Yocto Project Summit was a big success. Thanks to everyone who s=
+ubmitted, presented, helped organise or attended, we couldn=E2=80=99t do it=
+ without all of you!</span></p></li><li dir=3D"ltr" style=3D"list-style-typ=
+e:disc;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);backgro=
+und-color:transparent;font-variant:normal;vertical-align:baseline;white-spa=
+ce:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bott=
+om:0pt" role=3D"presentation"><span style=3D"font-size:11pt;background-colo=
+r:transparent;font-variant:normal;vertical-align:baseline;white-space:pre-w=
+rap">The project will be taking a two week break from Monday 21st December,=
+ regular meetings will resume on Monday 4th January. Patch review, bug tria=
+ge and weekly tech calls are cancelled for these two weeks. The next weekly=
+ status email will be on Tuesday 5th January.</span></p></li></ul><br><p di=
+r=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span=
+ style=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);back=
+ground-color:transparent;font-variant:normal;vertical-align:baseline;white-=
+space:pre-wrap">Want to contribute? We would appreciate help with the follo=
+wing areas:</span></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li di=
+r=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial,sa=
+ns-serif;color:rgb(0,0,0);background-color:transparent;font-variant:normal;=
+vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-heigh=
+t:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=
+=3D"font-size:11pt;background-color:transparent;font-variant:normal;vertica=
+l-align:baseline;white-space:pre-wrap">We have several open issues for pseu=
+do and limited maintainer time to work on them. Help from someone familiar =
+with systems programming in C would be greatly appreciated. </span><a href=
+=3D"https://bugzilla.yoctoproject.org/buglist.cgi?list_id=3D661406&amp;prio=
+rity=3DHigh&amp;priority=3DMedium%2B&amp;product=3DPseudo&amp;query_format=
+=3Dadvanced&amp;resolution=3D---" style=3D"text-decoration:none"><span styl=
+e=3D"font-size:11pt;background-color:transparent;font-variant:normal;text-d=
+ecoration:underline;vertical-align:baseline;white-space:pre-wrap">https://b=
+ugzilla.yoctoproject.org/buglist.cgi?list_id=3D661406&amp;priority=3DHigh&a=
+mp;priority=3DMedium%2B&amp;product=3DPseudo&amp;query_format=3Dadvanced&am=
+p;resolution=3D---</span></a></p></li><li dir=3D"ltr" style=3D"list-style-t=
+ype:disc;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);backg=
+round-color:transparent;font-variant:normal;vertical-align:baseline;white-s=
+pace:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bo=
+ttom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;background-co=
+lor:transparent;font-variant:normal;vertical-align:baseline;white-space:pre=
+-wrap">There are a large number of intermittent failures on our autobuilder=
+, any help with investigating, reproducing or solving these issues would be=
+ welcome! </span><a href=3D"https://valkyrie.yocto.io/pub/non-release/abint=
+/" style=3D"text-decoration:none"><span style=3D"font-size:11pt;background-=
+color:transparent;font-variant:normal;text-decoration:underline;vertical-al=
+ign:baseline;white-space:pre-wrap">https://valkyrie.yocto.io/pub/non-releas=
+e/abint/</span></a></p></li><li dir=3D"ltr" style=3D"list-style-type:disc;f=
+ont-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);background-colo=
+r:transparent;font-variant:normal;vertical-align:baseline;white-space:pre">=
+<p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" =
+role=3D"presentation"><span style=3D"font-size:11pt;background-color:transp=
+arent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Man=
+y recipes in openembedded-core would benefit from a new recipe maintainer. =
+Please look at </span><a href=3D"https://git.openembedded.org/openembedded-=
+core/tree/meta/conf/distro/include/maintainers.inc" style=3D"text-decoratio=
+n:none"><span style=3D"font-size:11pt;background-color:transparent;font-var=
+iant:normal;text-decoration:underline;vertical-align:baseline;white-space:p=
+re-wrap">https://git.openembedded.org/openembedded-core/tree/meta/conf/dist=
+ro/include/maintainers.inc</span></a><span style=3D"font-size:11pt;backgrou=
+nd-color:transparent;font-variant:normal;vertical-align:baseline;white-spac=
+e:pre-wrap"> and see if you can adopt any of the unassigned recipes.</span>=
+</p></li><li dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-=
+family:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-=
+variant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" styl=
+e=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentatio=
+n"><span style=3D"font-size:11pt;background-color:transparent;font-variant:=
+normal;vertical-align:baseline;white-space:pre-wrap">For more ways to contr=
+ibute, see </span><a href=3D"https://docs.google.com/document/d/18oxKWxLorf=
+F813h82mK6yKTIHeBp_-9owFuCWbzgjOk/edit?usp=3Dsharing" style=3D"text-decorat=
+ion:none"><span style=3D"font-size:11pt;background-color:transparent;font-v=
+ariant:normal;text-decoration:underline;vertical-align:baseline;white-space=
+:pre-wrap">https://docs.google.com/document/d/18oxKWxLorfF813h82mK6yKTIHeBp=
+_-9owFuCWbzgjOk/edit?usp=3Dsharing</span></a></p></li></ul><br><p dir=3D"lt=
+r" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span style=
+=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);background=
+-color:transparent;font-variant:normal;vertical-align:baseline;white-space:=
+pre-wrap">New to the project?</span></p><ul style=3D"margin-top:0px;margin-=
+bottom:0px"><li dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;fo=
+nt-family:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;fo=
+nt-variant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" s=
+tyle=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presenta=
+tion"><span style=3D"font-size:11pt;background-color:transparent;font-varia=
+nt:normal;vertical-align:baseline;white-space:pre-wrap">We have a list of i=
+ssues we think are good places to start contributing: </span><a href=3D"htt=
+ps://bugzilla.yoctoproject.org/buglist.cgi?quicksearch=3DNEWCOMER" style=3D=
+"text-decoration:none"><span style=3D"font-size:11pt;background-color:trans=
+parent;font-variant:normal;text-decoration:underline;vertical-align:baselin=
+e;white-space:pre-wrap">https://bugzilla.yoctoproject.org/buglist.cgi?quick=
+search=3DNEWCOMER</span></a></p></li></ul><br><p dir=3D"ltr" style=3D"line-=
+height:1.38;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt=
+;font-family:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent=
+;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Tracking=
+ Metrics:</span></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=
+=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial,san=
+s-serif;color:rgb(0,0,0);background-color:transparent;font-variant:normal;v=
+ertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height=
+:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=
+=3D"font-size:11pt;background-color:transparent;font-variant:normal;vertica=
+l-align:baseline;white-space:pre-wrap">WDD 2520 (last week 2587) </span><sp=
+an style=3D"font-size:11pt;font-family:Consolas,sans-serif;background-color=
+:transparent;font-variant:normal;vertical-align:baseline;white-space:pre-wr=
+ap">(</span><a href=3D"https://wiki.yoctoproject.org/charts/combo.html" sty=
+le=3D"text-decoration:none"><span style=3D"font-size:11pt;background-color:=
+transparent;font-variant:normal;text-decoration:underline;vertical-align:ba=
+seline;white-space:pre-wrap">https://wiki.yoctoproject.org/charts/combo.htm=
+l</span></a><span style=3D"font-size:11pt;font-family:Consolas,sans-serif;b=
+ackground-color:transparent;font-variant:normal;vertical-align:baseline;whi=
+te-space:pre-wrap">)</span></p></li><li dir=3D"ltr" style=3D"list-style-typ=
+e:disc;font-size:11pt;font-family:Consolas,sans-serif;color:rgb(0,0,0);back=
+ground-color:transparent;font-variant:normal;vertical-align:baseline;white-=
+space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-b=
+ottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;font-family:=
+Arial,sans-serif;background-color:transparent;font-variant:normal;vertical-=
+align:baseline;white-space:pre-wrap">OE-Core/Poky Patch Metrics</span></p><=
+/li><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" style=3D=
+"list-style-type:circle;font-size:11pt;font-family:Arial,sans-serif;color:r=
+gb(0,0,0);background-color:transparent;font-variant:normal;vertical-align:b=
+aseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-to=
+p:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11p=
+t;background-color:transparent;font-variant:normal;vertical-align:baseline;=
+white-space:pre-wrap">Total found: 1066 (last week 1088)</span></p></li><li=
+ dir=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:Ari=
+al,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant:no=
+rmal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-=
+height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span s=
+tyle=3D"font-size:11pt;background-color:transparent;font-variant:normal;ver=
+tical-align:baseline;white-space:pre-wrap">Patches in the Pending State: 13=
+6 (13%) [last week 137 (13%)]</span></p></li><li dir=3D"ltr" style=3D"list-=
+style-type:circle;font-size:11pt;font-family:Consolas,sans-serif;color:rgb(=
+0,0,0);background-color:transparent;font-variant:normal;vertical-align:base=
+line;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0=
+pt;margin-bottom:0pt" role=3D"presentation"><a href=3D"https://valkyrie.yoc=
+to.io/pub/non-release/patchmetrics/" style=3D"text-decoration:none"><span s=
+tyle=3D"font-size:11pt;font-family:Arial,sans-serif;background-color:transp=
+arent;font-variant:normal;text-decoration:underline;vertical-align:baseline=
+;white-space:pre-wrap">https://valkyrie.yocto.io/pub/non-release/patchmetri=
+cs/</span></a></p></li></ul></ul><br><p dir=3D"ltr" style=3D"line-height:1.=
+38;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-fam=
+ily:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-var=
+iant:normal;vertical-align:baseline;white-space:pre-wrap">Upcoming developm=
+ent releases</span></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li d=
+ir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial,s=
+ans-serif;background-color:transparent;font-variant:normal;vertical-align:b=
+aseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-to=
+p:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11p=
+t;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">YP 6.2 =
+M1 is in QA.</span></p></li><ul style=3D"margin-top:0px;margin-bottom:0px">=
+<li dir=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:=
+Arial,sans-serif;background-color:transparent;font-variant:normal;vertical-=
+align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;ma=
+rgin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-s=
+ize:11pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">=
+Release Date w/c </span><span style=3D"font-size:11pt;background-color:tran=
+sparent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">2=
+026-12-14</span></p></li></ul><li dir=3D"ltr" style=3D"list-style-type:disc=
+;font-size:11pt;font-family:Arial,sans-serif;background-color:transparent;f=
+ont-variant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" =
+style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"present=
+ation"><span style=3D"font-size:11pt;font-variant:normal;vertical-align:bas=
+eline;white-space:pre-wrap">YP 6.2 M2</span></p></li><ul style=3D"margin-to=
+p:0px;margin-bottom:0px"><li dir=3D"ltr" style=3D"list-style-type:circle;fo=
+nt-size:11pt;font-family:Arial,sans-serif;background-color:transparent;font=
+-variant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" sty=
+le=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentati=
+on"><span style=3D"font-size:11pt;font-variant:normal;vertical-align:baseli=
+ne;white-space:pre-wrap">Build Date w/c </span><span style=3D"font-size:11p=
+t;background-color:transparent;font-variant:normal;vertical-align:baseline;=
+white-space:pre-wrap">2027-01-18</span></p></li><li dir=3D"ltr" style=3D"li=
+st-style-type:circle;font-size:11pt;font-family:Arial,sans-serif;background=
+-color:transparent;font-variant:normal;vertical-align:baseline;white-space:=
+pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:=
+0pt" role=3D"presentation"><span style=3D"font-size:11pt;font-variant:norma=
+l;vertical-align:baseline;white-space:pre-wrap">Release Date w/c </span><sp=
+an style=3D"font-size:11pt;background-color:transparent;font-variant:normal=
+;vertical-align:baseline;white-space:pre-wrap">2027-02-01</span></p></li></=
+ul><li dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family=
+:Arial,sans-serif;background-color:transparent;font-variant:normal;vertical=
+-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;m=
+argin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-=
+size:11pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap"=
+>YP 6.2 M3</span></p></li><ul style=3D"margin-top:0px;margin-bottom:0px"><l=
+i dir=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:Ar=
+ial,sans-serif;background-color:transparent;font-variant:normal;vertical-al=
+ign:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;marg=
+in-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-siz=
+e:11pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Bu=
+ild Date w/c </span><span style=3D"font-size:11pt;background-color:transpar=
+ent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">2027-=
+03-01</span></p></li><li dir=3D"ltr" style=3D"list-style-type:circle;font-s=
+ize:11pt;font-family:Arial,sans-serif;background-color:transparent;font-var=
+iant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=
+=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation=
+"><span style=3D"font-size:11pt;font-variant:normal;vertical-align:baseline=
+;white-space:pre-wrap">Release Date w/c </span><span style=3D"font-size:11p=
+t;background-color:transparent;font-variant:normal;vertical-align:baseline;=
+white-space:pre-wrap">2027-03-15</span></p></li></ul><li dir=3D"ltr" style=
+=3D"list-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;backgr=
+ound-color:transparent;font-variant:normal;vertical-align:baseline;white-sp=
+ace:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bot=
+tom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;font-variant:n=
+ormal;vertical-align:baseline;white-space:pre-wrap">YP 6.2.0</span></p></li=
+><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" style=3D"li=
+st-style-type:circle;font-size:11pt;font-family:Arial,sans-serif;background=
+-color:transparent;font-variant:normal;vertical-align:baseline;white-space:=
+pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:=
+0pt" role=3D"presentation"><span style=3D"font-size:11pt;font-variant:norma=
+l;vertical-align:baseline;white-space:pre-wrap">Build Date w/c </span><span=
+ style=3D"font-size:11pt;background-color:transparent;font-variant:normal;v=
+ertical-align:baseline;white-space:pre-wrap">2027-04-26</span></p></li><li =
+dir=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:Aria=
+l,sans-serif;background-color:transparent;font-variant:normal;vertical-alig=
+n:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin=
+-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:=
+11pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Rele=
+ase Date w/c </span><span style=3D"font-size:11pt;background-color:transpar=
+ent;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">2027-=
+05-03</span></p></li></ul></ul><br><p dir=3D"ltr" style=3D"line-height:1.38=
+;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-famil=
+y:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-varia=
+nt:normal;vertical-align:baseline;white-space:pre-wrap">Upcoming dot releas=
+es:</span></p><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr=
+" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial,sans-serif=
+;background-color:transparent;font-variant:normal;vertical-align:baseline;w=
+hite-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;mar=
+gin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;font-va=
+riant:normal;vertical-align:baseline;white-space:pre-wrap">YP 5.0.22 is pen=
+ding release.</span></p></li><ul style=3D"margin-top:0px;margin-bottom:0px"=
+><li dir=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family=
+:Arial,sans-serif;background-color:transparent;font-variant:normal;vertical=
+-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;m=
+argin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-=
+size:11pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap"=
+>Release Date w/c 2026-12-07</span></p></li></ul><li dir=3D"ltr" style=3D"l=
+ist-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;background-=
+color:transparent;font-variant:normal;vertical-align:baseline;white-space:p=
+re"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0=
+pt" role=3D"presentation"><span style=3D"font-size:11pt;font-variant:normal=
+;vertical-align:baseline;white-space:pre-wrap">YP 6.1.2</span></p></li><ul =
+style=3D"margin-top:0px;margin-bottom:0px"><li dir=3D"ltr" style=3D"list-st=
+yle-type:circle;font-size:11pt;font-family:Arial,sans-serif;background-colo=
+r:transparent;font-variant:normal;vertical-align:baseline;white-space:pre">=
+<p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" =
+role=3D"presentation"><span style=3D"font-size:11pt;font-variant:normal;ver=
+tical-align:baseline;white-space:pre-wrap">Build Date w/c </span><span styl=
+e=3D"font-size:11pt;background-color:transparent;font-variant:normal;vertic=
+al-align:baseline;white-space:pre-wrap">2026-12-21</span></p></li><li dir=
+=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:Arial,s=
+ans-serif;background-color:transparent;font-variant:normal;vertical-align:b=
+aseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-to=
+p:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11p=
+t;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Release=
+ Date w/c </span><span style=3D"font-size:11pt;background-color:transparent=
+;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">2027-01-=
+04</span></p></li></ul><li dir=3D"ltr" style=3D"list-style-type:disc;font-s=
+ize:11pt;font-family:Arial,sans-serif;background-color:transparent;font-var=
+iant:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=
+=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation=
+"><span style=3D"font-size:11pt;font-variant:normal;vertical-align:baseline=
+;white-space:pre-wrap">YP 6.0.6</span></p></li><ul style=3D"margin-top:0px;=
+margin-bottom:0px"><li dir=3D"ltr" style=3D"list-style-type:circle;font-siz=
+e:11pt;font-family:Arial,sans-serif;background-color:transparent;font-varia=
+nt:normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"=
+line-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><s=
+pan style=3D"font-size:11pt;font-variant:normal;vertical-align:baseline;whi=
+te-space:pre-wrap">Build Date w/c </span><span style=3D"font-size:11pt;back=
+ground-color:transparent;font-variant:normal;vertical-align:baseline;white-=
+space:pre-wrap">2027-01-04</span></p></li><li dir=3D"ltr" style=3D"list-sty=
+le-type:circle;font-size:11pt;font-family:Arial,sans-serif;background-color=
+:transparent;font-variant:normal;vertical-align:baseline;white-space:pre"><=
+p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt" r=
+ole=3D"presentation"><span style=3D"font-size:11pt;font-variant:normal;vert=
+ical-align:baseline;white-space:pre-wrap">Release Date w/c </span><span sty=
+le=3D"font-size:11pt;background-color:transparent;font-variant:normal;verti=
+cal-align:baseline;white-space:pre-wrap">2027-01-18</span></p></li></ul><li=
+ dir=3D"ltr" style=3D"list-style-type:disc;font-size:11pt;font-family:Arial=
+,sans-serif;background-color:transparent;font-variant:normal;vertical-align=
+:baseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-=
+top:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:1=
+1pt;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">YP 5.=
+0.23</span></p></li><ul style=3D"margin-top:0px;margin-bottom:0px"><li dir=
+=3D"ltr" style=3D"list-style-type:circle;font-size:11pt;font-family:Arial,s=
+ans-serif;background-color:transparent;font-variant:normal;vertical-align:b=
+aseline;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-to=
+p:0pt;margin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11p=
+t;font-variant:normal;vertical-align:baseline;white-space:pre-wrap">Build D=
+ate w/c </span><span style=3D"font-size:11pt;background-color:transparent;f=
+ont-variant:normal;vertical-align:baseline;white-space:pre-wrap">2027-01-11=
+</span></p></li><li dir=3D"ltr" style=3D"list-style-type:circle;font-size:1=
+1pt;font-family:Arial,sans-serif;background-color:transparent;font-variant:=
+normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"lin=
+e-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span=
+ style=3D"font-size:11pt;font-variant:normal;vertical-align:baseline;white-=
+space:pre-wrap">Release Date w/c </span><span style=3D"font-size:11pt;backg=
+round-color:transparent;font-variant:normal;vertical-align:baseline;white-s=
+pace:pre-wrap">2027-01-25</span></p></li></ul><li dir=3D"ltr" style=3D"list=
+-style-type:disc;font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,=
+0);background-color:transparent;font-variant:normal;vertical-align:baseline=
+;white-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;m=
+argin-bottom:0pt" role=3D"presentation"><span style=3D"font-size:11pt;backg=
+round-color:transparent;font-variant:normal;vertical-align:baseline;white-s=
+pace:pre-wrap">For future release dates, see </span><a href=3D"https://wiki=
+.yoctoproject.org/wiki/Release_calendar" style=3D"text-decoration:none"><sp=
+an style=3D"font-size:11pt;background-color:transparent;font-variant:normal=
+;text-decoration:underline;vertical-align:baseline;white-space:pre-wrap">ht=
+tps://wiki.yoctoproject.org/wiki/Release_calendar</span></a></p></li></ul><=
+br><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0p=
+t"><span style=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0=
+,0);background-color:transparent;font-variant:normal;vertical-align:baselin=
+e;white-space:pre-wrap">The Yocto Project=E2=80=99s technical governance is=
+ through its Technical Steering Committee, more information is available at=
+:</span></p><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-=
+bottom:0pt"><a href=3D"https://wiki.yoctoproject.org/wiki/TSC" style=3D"tex=
+t-decoration:none"><span style=3D"font-size:11pt;font-family:Arial,sans-ser=
+if;background-color:transparent;font-variant:normal;text-decoration:underli=
+ne;vertical-align:baseline;white-space:pre-wrap">https://wiki.yoctoproject.=
+org/wiki/TSC</span></a></p><br><p dir=3D"ltr" style=3D"line-height:1.38;mar=
+gin-top:0pt;margin-bottom:0pt"><span style=3D"font-size:11pt;font-family:Ar=
+ial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-variant:n=
+ormal;vertical-align:baseline;white-space:pre-wrap">The Status reports are =
+stored on the wiki at: </span><a href=3D"https://wiki.yoctoproject.org/wiki=
+/Weekly_Status" style=3D"text-decoration:none"><span style=3D"font-size:11p=
+t;font-family:Arial,sans-serif;background-color:transparent;font-variant:no=
+rmal;text-decoration:underline;vertical-align:baseline;white-space:pre-wrap=
+">https://wiki.yoctoproject.org/wiki/Weekly_Status</span></a></p><br><p dir=
+=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span =
+style=3D"font-size:11pt;font-family:Arial,sans-serif;color:rgb(0,0,0);backg=
+round-color:transparent;font-variant:normal;vertical-align:baseline;white-s=
+pace:pre-wrap">[If anyone has suggestions for other information you=E2=80=
+=99d like to see on this weekly status update, let us know!]</span></p></sp=
+an><br class=3D"gmail-Apple-interchange-newline"></div><div dir=3D"ltr" cla=
+ss=3D"gmail_signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr">=
+<div dir=3D"ltr"><p class=3D"MsoNormal" style=3D"background-image:initial;b=
+ackground-position:initial;background-repeat:initial"><span style=3D"font-s=
+ize:12pt;font-family:Arial,sans-serif">Thanks,<span></span></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-repeat:initial"><span style=3D"font-size:12pt;font-fam=
+ily:Arial,sans-serif">=C2=A0<span></span></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-repeat:initial"><b><i><span style=3D"font-size:16pt;co=
+lor:purple">Stephen K. Jolley</span></i></b><span style=3D"font-size:12pt;f=
+ont-family:Arial,sans-serif"><span></span></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-repeat:initial"><b><span style=3D"font-size:8pt;font-f=
+amily:&quot;Courier New&quot;;color:blue">Yocto Project Program Manager</sp=
+an></b></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-repeat:initial"><span style=3D"font-size:9pt;font-fami=
+ly:Wingdings;color:black">(</span><span style=3D"font-size:9pt;font-family:=
+&quot;MS Sans Serif&quot;,serif;color:teal">=C2=A0=C2=A0=C2=A0=C2=A0</span>=
+<b><span style=3D"font-size:8pt;font-family:&quot;Comic Sans MS&quot;;color=
+:teal">Cell</span></b><span style=3D"font-size:9pt;font-family:&quot;MS San=
+s Serif&quot;,serif;color:teal">:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </span><span style=3D"font=
+-size:9pt;font-family:&quot;MS Sans Serif&quot;,serif">(208) 244-4460</span=
+><span style=3D"font-size:12pt;font-family:Arial,sans-serif"><span></span><=
+/span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-repeat:initial"><span style=3D"font-size:9pt;font-fami=
+ly:Wingdings">*=C2=A0</span><b><span lang=3D"FR" style=3D"font-size:8pt;fon=
+t-family:&quot;Comic Sans MS&quot;;color:teal">Email</span></b><span lang=
+=3D"FR" style=3D"font-size:9pt;font-family:&quot;MS Sans Serif&quot;,serif;=
+color:teal">:</span><span lang=3D"FR" style=3D"font-size:9pt;font-family:&q=
+uot;MS Sans Serif&quot;,serif">=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0</span><u><span=
+ lang=3D"FR" style=3D"font-size:9pt;font-family:&quot;MS Sans Serif&quot;,s=
+erif;color:blue"><span style=3D"color:rgb(17,85,204)"><a href=3D"mailto:ste=
+phen.k.jolley@intel.com" target=3D"_blank">s</a><a href=3D"mailto:jolley.yp=
+.pm@gmail.com" target=3D"_blank">jolley.yp.pm@gmail.com</a></span></span></=
+u></p></div></div></div></div>
+
+--000000000000e7b2430662ae453b--
