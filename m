@@ -1,206 +1,1227 @@
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.16643.1797498664535704654
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16702.1797498922274215522
  for <yocto@lists.yoctoproject.org>;
- Thu, 17 Dec 2026 01:11:04 -0800
+ Thu, 17 Dec 2026 01:15:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@sifive.com header.s=google header.b=H3KSy8Hr;
- spf=pass (domain: sifive.com, ip: 209.85.221.182, mailfrom: nylon.chen@sifive.com)
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f16faa8f51so244519e0c.2
-        for <yocto@lists.yoctoproject.org>; Thu, 17 Dec 2026 01:11:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797498663; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OUf4Fc4GCCwORGXjamlDio5XYGb7rNYnNDFL/jGN1rAUkUcwfU9RpvpZam4WXHmKKj
-         ENp+oqaq2ZlnxO5CxXRPldgvw+P/BXtcbe1M4UXgVHFDII851LldB1TwnHqbuKCzkPI2
-         YVwdmTlB0l4dfZefqNvyV0zspafIe4mDQcM9NU86FPT28fDG8fs0L773ujRG/JJqmow+
-         CG91Ypdvoln5tb4zU9FoWlBuZ9iqlOx0qXEqpfFIFaKjKlVjVCFcXbWutBEwRGgP4ct9
-         mCRhybi/0ozxuAfgM3x/7mY5YrQ3lYxnfP0MKQCMZ4GTdWWFmKF6Mg06N2eYj0+4fDj1
-         3fWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DjJJ3M/V3kMRlNwV8uxB6vcAZyWWgqyUfUldzIuf7UQ=;
-        fh=4zXpmuzNGxT7j+TCcj6URIDQafA6OkZR/HiVyMmVbhg=;
-        b=AiwhO8QGYBBlywA80sx4M9Py2JHlaEbS63b1Q/Q9f4a9vQezPK+60NdzuqY8H4Ge5c
-         u10aBXg8vTQDl+ijhEJ0aZmj3/2UWBXe0flZdebldE9j9Wb96czwEHNPaEAlgdNxpf3M
-         UJ4Jfxe+qopQDC2s5BGHg3/+37uKQfHIDNequVx1TdI0Eud3HnUbZBVvlVFBoW4lWB1K
-         hPFdUhjY3A5RDq3GAR23jz+54fbRDYX51Z77Po/2XE31DT552m7Oakqahucydndqp9XO
-         oGEC3WxruNCDwNM9wt0ZDh2X2XA0jcmUQ6M2qEHpA9okvule+ig4PdNlVXSCGepxUQqB
-         RpNg==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@intel.com header.s=Intel header.b=Zx0Cpf2Z;
+ spf=pass (domain: intel.com, ip: 198.175.65.12, mailfrom: chee.yang.lee@intel.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797498663; x=1798103463; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DjJJ3M/V3kMRlNwV8uxB6vcAZyWWgqyUfUldzIuf7UQ=;
-        b=H3KSy8Hrb+6FYS9cXx5JEc8lCn+rpoOHwHOctDrQnQtrh85RowJjzFDla1gfeord6S
-         FjFAuleTqvrizgJ2ORpYJx569vUKYf9ai82Y3Pc3XmLXZW9ku4yf0BvbUC1295R83Vq9
-         meVlK30oziY1EFde2nRnG+nlnXZRhSb721MZEB9GxDukOsPQ+Esxma1DvSpR35XZmpkm
-         fm/SmpMcmN54CsZhqmpapTCzKVnRpLsJiq5sq0UaK+X+mx8FMYJdrmn1QxNpc8C2YoVM
-         SPZ2kAPiTAND30D3SZ9r3vZMua2NkKdI8l4cNQ0JRlEi3pZVaiAJtKV3nLjEQX1yksSZ
-         dKOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498663; x=1798103463;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DjJJ3M/V3kMRlNwV8uxB6vcAZyWWgqyUfUldzIuf7UQ=;
-        b=XwveyjDIqe0mkDDh17w12oYr9LuM/Uoj1Z8/TToveP++mvWFieWARe372VSp0jwfVG
-         PT3CZzQEj4nYoc+JIgLG6gQpbnT1Z1pmqPTNUOgHHoUfpjmdqJ9AFyC4qUHM8MrEK9Ui
-         a7isVxA757BFhoWXGI/KurZSuzMg+h+e78ZQDq1gWVn2OWL9bkt3ar6jKICWZhFfyBRW
-         wnZ2y2qHo1PCQWVwlhUCuEdKmScNInsGriDljEbNKQMMyxjFrIze3qZLKxQwCkp/Tffe
-         McbM6kBWIvmsUw5XdwpJktkMedfxwJLwymAKqBk1TYC9FLr/mTtPieExPLFWJDw8l1QV
-         rTmg==
-X-Gm-Message-State: AB4q+uFd4Ny+YriN54C9QDzFUG9he87GfVlAaHw0VRezZWjNsFgdJ6ic
-	cDDc+dSRpev5JrU7rbQm40Dba8I1rmDARf84c3k8HVnUhnq4CcoO+go+LgVkV7NcAAKxIY3PA8S
-	N6IcfIfbLkkP7h/QXfOZnvzNTiq9Ulmc+MmZCK+RNCA==
-X-Gm-Gg: AZFdTZf2mXxrMwIGZRDDYbe1dI1y/sczXG4R0gDPxg3+uQs0vt41/B6+0qGK+r0U7Aq
-	oOkLcMHQoMaekhiW/5uCtiTN1VX41E97+6IsYof9Sci5ZPRs+6rf88qfoaa+HWhSgNzUmUiYQH+
-	ve6xQ+bZt7i2diHNDus/5VHogvJJKLDZDU/4zsNF7P3oY9W+lyEV0Sbop0Jg7peVjM+RX1Rr6pM
-	/rTbbDemRkCi4Yb3xWO+/7WQAHTyHStrm2ru/13buYJ7Ig858MPnbm2IQy8zmWYQX7jXom75o/X
-	/L01Wha4jKWfiP2DoaQA7WXLFLPVuY/58O/5AfukONG9/cxA5sQdHfHWlaewxX6Q8Ju9imHks6i
-	uP9fo6qJ3RfvQugQ3hiv+SQQwoxMxYJ8XFMw3v0gi6UJPFoA37pUy9p8FIYbb
-X-Received: by 2002:a05:6122:3c4c:b0:5f0:4d03:e16f with SMTP id
- 71dfb90a1353d-5f1bfb34336mr324996e0c.6.1797498663618; Thu, 17 Dec 2026
- 01:11:03 -0800 (PST)
-MIME-Version: 1.0
-References: <92b1fbe3da82c19ed2ca7a617077f6055a74f7e3.camel@bootlin.com>
- <6C7BC2F4-364D-41C1-87CB-755547FE281E@arm.com> <CAMKF1sq=OEHMM97DiKsdBTnCdSCbsfzTLiADfyUb0=RbVBVYeA@mail.gmail.com>
- <39d5c5061d0c220d37a302b5669df66d04ca41c0.camel@bootlin.com> <CANPvuRnRmv+46uN0oebjyiq9vqePtK4p3cykLsK6zhCy=RAapw@mail.gmail.com>
-In-Reply-To: <CANPvuRnRmv+46uN0oebjyiq9vqePtK4p3cykLsK6zhCy=RAapw@mail.gmail.com>
-From: Nylon Chen <nylon.chen@sifive.com>
-Date: Thu, 17 Dec 2026 17:10:51 +0800
-X-Gm-Features: Aa3M54p4ux6sfS1y-PyPaIApb9xoS1pu-_z7fst52kcsI0tRyWkTLMH7d22w5_I
-Message-ID: <CAHh=Yk8wnYJpFKuqYAM37_F5Savg2F=+o1woRKdmUv9grPb7rQ@mail.gmail.com>
-Subject: Re: [yocto] [RFC] Moving OP-TEE support from meta-arm to oe-core
-To: Jose Quaresma <quaresma.jose@gmail.com>
-Cc: yocto@lists.yoctoproject.org, thomas.perrot@bootlin.com, 
-	raj.khem@gmail.com, ross.burton@arm.com, 
-	"peter.lin@sifive.com" <peter.lin@sifive.com>, 
-	"meta-arm@lists.yoctoproject.org" <meta-arm@lists.yoctoproject.org>
-Content-Type: text/plain; charset="UTF-8"
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797498922; x=1829034922;
+  h=from:to:subject:date:message-id:
+   content-transfer-encoding:mime-version;
+  bh=bIsK8xXYnzv0iK+gg8RxtFzKYHwRolQYfTzd4+N0e4Q=;
+  b=Zx0Cpf2Z1FantdDpNfd5yFsuM/tAZBLmAtnF0o/necgbpubmQ63BAa/F
+   DC/fAdeoPoPYHPbsquvxis5ypti9sdAe4KS4I8spST2ivKqHsTSRzBz0d
+   ggRp1OrlkuDxVOjQCkMwyye1qA/c01sOnVhaynZcMft20r/sFRoAXyfSz
+   CgLSoCVMk8pI7pdEnbC9jqMPwtUIct/JCgps3/gFQsf6gPiveySDY4N6V
+   +l8eduIJvcvnew/CAOnsQAYIhi7IBZWs+Z3dj9RawwEDvm+v7rJYjZ0YS
+   iDGwAuErD0gZYB79HK25yUXRwZDQ1uSDovzDxsKqVZhaz8BVA5vP8pggq
+   A==;
+X-CSE-ConnectionGUID: n4CCyeezSKCRF0IAaQWJeQ==
+X-CSE-MsgGUID: 7by3uzIXT1Gv+I8jJrTArg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6537783"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6537783"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:15:17 -0800
+X-CSE-ConnectionGUID: ig9+bcBCRgm3YWBKeVRpQA==
+X-CSE-MsgGUID: vDmYZMMLT6mZeE5uv8JYew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19610904"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:15:17 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 01:15:16 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 01:15:16 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.65) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 01:15:16 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jyIPUAHACbz/TsFW3EzqjlhByEX49lEJGLc+f2LmfQlZun19CSCQR2CmUEN5L4iks8USoUQ8htiqtdi1JcxgMjNsiRV0/I6dkdmtMhGWCuAFMOhij117vgLVI1sqdUl9yXLPcsz8ptFPbpI4V8+M6EL0pZtBMMfQrfBEjrKGhu71ed4Dd3CXQGu2uQNicuW+4FVTr0gnLT1c8EL546D/2Xz/dOmcdCyx2FDuu2TgmhVaLT9t8TK0g0K8l6C7gf7ySCHPyNn0/S/mGalkatOn3Fd1NaaEzHutr1iSwrxX3H7HXWu9+TkGvFPeG0mQJtTiID3PIs7TXv353VnvJwi+pQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bIsK8xXYnzv0iK+gg8RxtFzKYHwRolQYfTzd4+N0e4Q=;
+ b=M7yjEHBSSumAMx0hpHEW+YBxFKFMc3NywYl//pWG53wcHbsM+xeEVrv4V76Da2PVYhgQ1aE/gbxGrAibmev3TpH3O/BQdKug70fYrYd652DX2OU+tWgWGvYTVu2mG2iP9JH1/YGSboNzGBlUWuRuVqkqNkoyL2PIILbw2U06koc1V6aFScCKuoli0mblI7uIvTu1atJORD+M/byXdM57M44Vtq+IrKbtL2b/Wu5pUI0oohvA049pg9G7lmeR/33SWAjXBpBde/PJO5R9X4HrLSWK++lrYNucBlGN7gYs5RtIWxKfpLbL2bCaxDa/4OBHYy3AP/IFK3bup5EYJWQFIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DS0PR11MB6518.namprd11.prod.outlook.com (2603:10b6:8:d2::11) by
+ LV3PR11MB8744.namprd11.prod.outlook.com (2603:10b6:408:215::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.15; Thu, 17 Dec 2026 09:15:10 +0000
+Received: from DS0PR11MB6518.namprd11.prod.outlook.com
+ ([fe80::ea21:9eb2:1a65:afa8]) by DS0PR11MB6518.namprd11.prod.outlook.com
+ ([fe80::ea21:9eb2:1a65:afa8%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:15:10 +0000
+From: "Lee, Chee Yang" <chee.yang.lee@intel.com>
+To: "yocto-announce@lists.yoctoproject.org"
+	<yocto-announce@lists.yoctoproject.org>, Yocto-mailing-list
+	<yocto@lists.yoctoproject.org>
+Subject: [ANNOUNCEMENT] Yocto Project 5.0.22 (scarthgap-5.0.22) is Released
+Thread-Topic: [ANNOUNCEMENT] Yocto Project 5.0.22 (scarthgap-5.0.22) is
+ Released
+Thread-Index: AQHdjgRQTGg8uTykC0uN/tgNG9DreA==
+Date: Thu, 17 Dec 2026 09:15:09 +0000
+Message-ID: <DS0PR11MB6518E4C438F879162AB74819B95D2@DS0PR11MB6518.namprd11.prod.outlook.com>
+Accept-Language: en-SG, en-US
+Content-Language: en-SG
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS0PR11MB6518:EE_|LV3PR11MB8744:EE_
+x-ms-office365-filtering-correlation-id: 6839c0b7-25ea-45e2-8f3e-08df5c1e3fd7
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|376014|10070799003|1800799024|11063799006|56012099006|6133799003|3023799007|13003099007|38070700021|18002099003|261021130227099003|261021135927099003|261021121427099003|261021123027099003|261021133027099003|261028144727099003|261022115727099003|261022113327099003|261009221227099003|261026135527099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|261009223027099003|261102123227099003|261026130827099003|10067099003;
+x-microsoft-antispam-message-info: N5LqVjMkHENohiG/XVgvWCSER1n+/pzYUOa+Uqnetk+9xfSAF/pZKr8LfU0tYQNBcOr408vqdfL3Ee9jPEQh72ZdLYysM9C1ztpa+mqx7JMV3LomQ9yuWLC5CSD+pil5FnjLO0a++GSFRBsXuoJ328ucitiY5X8FExkuASLhuiS57BmD0vBSYS28vIXL9t5glAB0Zb68RK17+q4t8dwCdNz9C6w0Es9eTPv0TfEjykgzdsFqNRXgtTRqP0y+mCRlJ3hfxrdmrlcXFAv0sZW2953E3I1XuD/c7JPF/+rXgZeq+ECJ0d+F5QoXU/cAl4sSDrVDk+Q/QZB2IEGepTcmYqt6xQTOdMjBZwquexWw/oy1lK+vGTj6lsC2UOw/DvAYgxiZzYVwN1Julsa0dcPrnP58T+4RbZzkVAVd833DwJtL63VCI7VaCUnLV7zGZdsQ27xc2v01cqYbdS650/THhswPtTf/dNBZ4RNH/xtU3savpO6t1r37p7OB+JnprsaJJyrHaAOuv5ttg/LCuTTcu7x+IkH2Jo0Yzxr+/NZ0u3/fw0IHeAhnnP5UmsBu7s013UIEcd3zHLoGNV62qshCrn7XdOkDpn5WNNLHY1AJeRDc8dkXLWoRjPZX6P0fEzrpJMCsdzPA5hUHvVfhLLATV2YXGCQAkhW4XW50QfZhPns=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB6518.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(10070799003)(1800799024)(11063799006)(56012099006)(6133799003)(3023799007)(13003099007)(38070700021)(18002099003)(261021130227099003)(261021135927099003)(261021121427099003)(261021123027099003)(261021133027099003)(261028144727099003)(261022115727099003)(261022113327099003)(261009221227099003)(261026135527099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026130827099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?zHikqzio7JmCyivAVIgHBMmHt56jom/JxZcFQnyLGO0jEdrkipxLNjfY9D?=
+ =?iso-8859-1?Q?U3Scl4BtHFGEZs9iAxzbCQfJcb4ql4LGZrIeHpRnPAOEIsSXrgwVbYygRV?=
+ =?iso-8859-1?Q?y6TqlUh8G5Ubjgqtab7GTUu9OWIvoF6yqtR9ikJe5rp0WkoIl606B762/x?=
+ =?iso-8859-1?Q?Z0pc2m8qcbBkjGicEIEdHSLCkwkpNq9kV8zIjcKZ0tmalc+vWa2kk0gPvW?=
+ =?iso-8859-1?Q?cYs17UsPD0+R77ooHdIhDmIC7fa9dK/gFKKuC/9mYPtmhz0//W0bZpzGdw?=
+ =?iso-8859-1?Q?n27tIcodKz7ykSiwl+PLam3yZYtrOS9PNzKgTXS6yQgN5bSInWMIqDs9xy?=
+ =?iso-8859-1?Q?AnHF3GX93QNm1c2hW3ePcr4akZLtHpfEOtqRVCZIyibrjYhzz7SDmmh9Sg?=
+ =?iso-8859-1?Q?PtqhOfW+9muGz1FPT5gHi+oJu3OcUVgFbFd5GLj7o/GY74e0Xzty6VLfs1?=
+ =?iso-8859-1?Q?9Fsap+prWOl9y1+E1WuQwBPpZijmnc06oEgzAJ7RdJI/+GAUN1xc/Tks/x?=
+ =?iso-8859-1?Q?yXNBTt65b8YAuJ0ZNLNZcsA1gXKC7LbItRRoS9imNDvw0aik3Uz5xBQW4O?=
+ =?iso-8859-1?Q?5ts6vOqe1VmYkcwfgr0C9mjFgiiYHT2jsPiZRYWrOg9pIO18ev+9JkXvvK?=
+ =?iso-8859-1?Q?qXKAQEdgw5y8STZYQ0zGnNPrHssUeME0ZOLY3GcPhpM/9vE0mDwYQx4opS?=
+ =?iso-8859-1?Q?Bg9orNWCgjeqhYUp+63eV/Hn5mIud3vYPAM04n6CtOD/CUQBHRJDA8s9nz?=
+ =?iso-8859-1?Q?vvlcHktr1sGC0ipOW4bAX/78jcOmUphjKZlkx0Lni7Mf0NZIvcfgC2Djc/?=
+ =?iso-8859-1?Q?jysQ2nrHCC6Q/kjiU7v4xAtOC6jdCsv/1Z03bFYhY8OGUMS5aigX75cWbn?=
+ =?iso-8859-1?Q?UXoRZBstXqxmFzKPJMCCo3UQRVnX9hZq+p9HjO75tQEeaMR/y+gp5AD1GM?=
+ =?iso-8859-1?Q?fdMzK+N+YNCzV4BI0wJs8AWyEd0qDagy4wOsdrMevPW66VTVuhAJXY8IIb?=
+ =?iso-8859-1?Q?7K0E8Jlg0eIo/EVkUc4ciC5krQpqVUfbth6q/kaqnIzcUZjyeHslNvyU96?=
+ =?iso-8859-1?Q?CDa+5yC8QnUhzdo6cf18CVsiP5WJcUV3bQfJg+z0GS4s8ivlyPnvunucwu?=
+ =?iso-8859-1?Q?81GdXpzgJKHgsAO1kN4awrv5K5edbUUYfRBJmQJ0qurgxt5/IUKXoZs00i?=
+ =?iso-8859-1?Q?HEvUnwFZWh/2JheRlgN1wdRu1k9FzGxF0WsimPUFp7IaIrniD57eX6dYPK?=
+ =?iso-8859-1?Q?kTxZIc4Oa6twgrfyGtK3+AQ84nxL1oUROWD196d98jqilGgbA0g2Qbzj4N?=
+ =?iso-8859-1?Q?jQHY6dGXQtFTy+a6TZH76z23AXlnr/Lbf2wJ6QVLzERkmVFTWY9nVj+LYo?=
+ =?iso-8859-1?Q?SCn1TutnlMyWPwnF6wOsgyRDvtD/ysAKKFJV1nxpzYgXwb6Z67SMNE0iRU?=
+ =?iso-8859-1?Q?cwDOnjWU8EFcLUGeAEmCz+MR/Bce8ZiIAY2tmqjXQRhakrss8oNoJS0veN?=
+ =?iso-8859-1?Q?Dv9T1/tNmg9p2QxYD47HZbKcUjnpX3LgBWS7o1yAhROHi6tm9lYuUxzTiF?=
+ =?iso-8859-1?Q?3VOK2y24AJBwqOEOxvTxvW3jIb0FGnRGN9A5ybFOVO7DO5TYMythbFVoFI?=
+ =?iso-8859-1?Q?sMAptb7Owf0cKVjWnXOFuByce1QF2BqL1NhbgKEUpsEbsXzPqGLJe3VG+w?=
+ =?iso-8859-1?Q?83rAICOflOLIzW1KmcmivUtJcE0EVfd7idKC2x89e4fyxAQVrM59rUh2Do?=
+ =?iso-8859-1?Q?NRX1941chBx2NqZjd35p82rsfipObHYjCpYvdIj3pjcjdtixFSkwuniZoh?=
+ =?iso-8859-1?Q?+mEJmzR7unrbpRxnLmmKaDMeW2sLKRvMntOpPfoo7A0AcHqnJplpuRO/gm?=
+ =?iso-8859-1?Q?RY?=
+x-ms-exchange-antispam-messagedata-1: wapI5YVehVzkgA==
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: EngWCB1cGI6TuLt+ADtIlgH8PRw5vp9abJip1hqMEU7dziblG1oH9vheu689dgzMjWUs3vHc10lIyYXX5094NS3cJsY/TED/viaO35APzu2xR98mlVcHQn15sBjzqbSgw9mDiV6+ZWSfk+VbzW2zWZ3uvOeNXUuo0NFDtcfPmF5swuaJF0bPmNpFgkM0map4JNS2wcAn6oN8V3Qkj2mWU3x/Vn1+uNXnC6Rx8jjasqXiFgLpFyJqesWaLf3t2muKY+xx11kNV4vq4RQTw+oxWc/qjsTv0Hyzp9xO2Ti3lxJiLRJ5l2ws56YKJGDAw84aIVrJHvXN1u0eOX1wRRlY6w==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB6518.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6839c0b7-25ea-45e2-8f3e-08df5c1e3fd7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 09:15:09.9504
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: wseL+ob1hrj7ScGYp45Qsc4BHpI3sJwdhH1lhkLbObscT0hUGkCO6JlkmUQhB07NZXGJ0MJd8QnK+9ek8tG+aQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR11MB8744
+Return-Path: chee.yang.lee@intel.com
+X-OriginatorOrg: intel.com
 List-Id: <yocto.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Thu, 17 Dec 2026 09:11:09 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66857
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <yocto@lists.yoctoproject.org>; Thu, 17 Dec 2026 09:15:29 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/yocto/message/66858
 
-Hi Jose, all,
-
-Thanks for the suggestion to send this to the OpenEmbedded-Core list.
-I agree that is the right place for the series.
-
-I will be sending the first patch series a bit later than I had
-planned. It is still in progress, and I want the build and test
-results to be in good shape before posting it. Once it is ready, I
-will post it to the OE-core mailing list and link it in this thread.
-
-Best regards,
-Nylon Chen
-
-Jose Quaresma <quaresma.jose@gmail.com> =E6=96=BC 2026=E5=B9=B43=E6=9C=8831=
-=E6=97=A5=E9=80=B1=E4=BA=8C =E4=B8=8B=E5=8D=889:50=E5=AF=AB=E9=81=93=EF=BC=
-=9A
->
-> Hi Thomas,
->
-> Could this proposal be sent to the OE-core mailing list? It's probably a =
-bit late for the next LTS, but it doesn't hurt to try.
->
-> Jose
->
-> Thomas Perrot via lists.yoctoproject.org <thomas.perrot=3Dbootlin.com@lis=
-ts.yoctoproject.org> escreveu (ter=C3=A7a, 3/02/2026 =C3=A0(s) 16:29):
->>
->> Hello,
->>
->> On Thu, 2026-01-22 at 09:22 -0800, Khem Raj via lists.yoctoproject.org w=
-rote:
->>
->>
->>
->> On Thu, Jan 22, 2026 at 9:05=E2=80=AFAM Ross Burton via lists.yoctoproje=
-ct.org <ross.burton=3Darm.com@lists.yoctoproject.org> wrote:
->>
->> On 22 Jan 2026, at 09:33, Thomas Perrot via lists.yoctoproject.org <thom=
-as.perrot=3Dbootlin.com@lists.yoctoproject.org> wrote:
->> >
->> > Hi,
->> >
->> > Currently, OP-TEE support is maintained in the meta-arm layer. However=
-,
->> > OP-TEE is now being adopted by non-ARM platforms as well, notably RISC=
--
->> > V.
->> >
->> > Given this broader adoption, would it make sense to move the OP-TEE
->> > recipes from meta-arm to oe-core?
->> >
->> > I'd like to hear the community's thoughts on this.
->>
->> Copying in the meta-arm list.
->>
->> My immediate thought on this is =E2=80=9Cwould the riscv machines actual=
-ly use the same recipes=E2=80=9D or is there enough forking and vendor bran=
-ches happening that whilst in theory everyone is using OP-TEE, they=E2=80=
-=99re not all using the _same_ optee.
->>
->> I=E2=80=99m not against moving genuinely shared recipes somewhere common=
-, but I do think verifying this will actually happen is important.
->>
->> meta-arm tends to have several versions of optee at once for good reason=
-=E2=80=A6 (currently one, but about to be two)
->>
->>
->>
->> I think its a good idea, but Ross's point is good too. If optee is forke=
-d for every architecture that can not be a good thing. However, if we can g=
-et
->> qemuarm64 and qemuriscv64 based machines use an upstream version reliabl=
-y, we might be able to even help upstream to keep things sane
->> atleast for emulated machine architecture, similar to u-boot.
->>
->>
->>
->> I agree with this approach. It's worth noting that OP-TEE upstream alrea=
-dy runs their test suite (xtest) on QEMU. This gives us confidence that the=
- upstream version works reliably on emulated machines.
->>
->> Starting with qemuarm64 and qemuriscv64 support in oe-core using upstrea=
-m OP-TEE would be a reasonable first step, leaving vendor-specific versions=
- and hardware-specific configurations in their respective layers.
->>
->> Kind regards,
->> Thomas Perrot
->>
->> Ross
->>
->>
->>
->>
->>
->>
->> --
->>
->> Thomas Perrot, Bootlin
->> Embedded Linux and kernel engineering
->> https://bootlin.com
->>
->>
->> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->> Links: You receive all messages sent to this group.
->> View/Reply Online (#66212): https://lists.yoctoproject.org/g/yocto/messa=
-ge/66212
->> Mute This Topic: https://lists.yoctoproject.org/mt/117397331/5052612
->> Group Owner: yocto+owner@lists.yoctoproject.org
->> Unsubscribe: https://lists.yoctoproject.org/g/yocto/unsub [quaresma.jose=
-@gmail.com]
->> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->>
->
->
-> --
-> Best regards,
->
-> Jos=C3=A9 Quaresma
+Hi=0A=
+=0A=
+We are pleased to announce the Yocto Project 5.0.22 Release is now availabl=
+e for download.=0A=
+=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/poky-0096c70=
+84e2bcfb9f136e827a7fe94920744ac6a.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/poky-0096c7084e2bc=
+fb9f136e827a7fe94920744ac6a.tar.bz2=0A=
+=0A=
+A gpg signed version of these release notes is available at:=0A=
+=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/RELEASENOTES=
+=0A=
+=0A=
+Full Test Report:=0A=
+=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/testreport.t=
+xt=0A=
+=0A=
+Thank you for everyone's contributions to this release.=0A=
+=0A=
+Chee Yang=0A=
+chee.yang.lee@intel.com=0A=
+Yocto Project Build and Release=0A=
+=0A=
+=0A=
+--------------------------=0A=
+yocto-5.0.22 Release Notes=0A=
+--------------------------=0A=
+=0A=
+dropbear added follow-up patches for CVE-2019-6111 now change `scp -r host:=
+dir <existing dir>` to errors instead of doing something that could be expl=
+oited.=0A=
+=0A=
+python3-urllib3 patches for CVE-2026-97687 may throw a new warning in a con=
+figuration that will be unsupported in futur release. User code will keep w=
+orking but change might be needed to avoid the warning.=0A=
+=0A=
+--------------------------=0A=
+ Repositories/Downloads=0A=
+--------------------------=0A=
+=0A=
+Repository Name: yocto-docs=0A=
+Repository Location: https://git.yoctoproject.org/yocto-docs=0A=
+Branch: scarthgap=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: fbefb1b1018cec911ebd026c5e3c16134e4e5335=0A=
+Release Artefact: yocto-docs-fbefb1b1018cec911ebd026c5e3c16134e4e5335=0A=
+sha: 5f12e634d94437879a5c7fccb66d09ddced6d97c21af6f03da9e835a2f4eea07=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/yocto-docs-f=
+befb1b1018cec911ebd026c5e3c16134e4e5335.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/yocto-docs-fbefb1b=
+1018cec911ebd026c5e3c16134e4e5335.tar.bz2=0A=
+=0A=
+Repository Name: poky=0A=
+Repository Location: https://git.yoctoproject.org/poky=0A=
+Branch: scarthgap=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: 0096c7084e2bcfb9f136e827a7fe94920744ac6a=0A=
+Release Artefact: poky-0096c7084e2bcfb9f136e827a7fe94920744ac6a=0A=
+sha: 1cf3ffb5ab7b66bc19c13c0cdf46c1abc78db39cec46fec0914b3a27666ca266=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/poky-0096c70=
+84e2bcfb9f136e827a7fe94920744ac6a.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/poky-0096c7084e2bc=
+fb9f136e827a7fe94920744ac6a.tar.bz2=0A=
+=0A=
+Repository Name: openembedded-core=0A=
+Repository Location: https://git.openembedded.org/openembedded-core=0A=
+Branch: scarthgap=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: f8a0c99b3a8130d2ce60ecdec01f0b6c4b79b305=0A=
+Release Artefact: oecore-f8a0c99b3a8130d2ce60ecdec01f0b6c4b79b305=0A=
+sha: 8e259c20109bd50294cac74b8b23a3ab9b6db013b79e68f503498bceaa0750a3=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/oecore-f8a0c=
+99b3a8130d2ce60ecdec01f0b6c4b79b305.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/oecore-f8a0c99b3a8=
+130d2ce60ecdec01f0b6c4b79b305.tar.bz2=0A=
+=0A=
+Repository Name: meta-yocto=0A=
+Repository Location: https://git.yoctoproject.org/meta-yocto=0A=
+Branch: scarthgap=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: 89753e62f7c954e8887c16c003ac916e7d34087b=0A=
+Release Artefact: meta-yocto-89753e62f7c954e8887c16c003ac916e7d34087b=0A=
+sha: e2c23829e8c77818a11e81c035e83ae8189d82afeb2568eef76593b0c12c5b55=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/meta-yocto-8=
+9753e62f7c954e8887c16c003ac916e7d34087b.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/meta-yocto-89753e6=
+2f7c954e8887c16c003ac916e7d34087b.tar.bz2=0A=
+=0A=
+Repository Name: meta-mingw=0A=
+Repository Location: https://git.yoctoproject.org/meta-mingw=0A=
+Branch: scarthgap=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: a2065f321a3dbca1e69f070502917c76653d9105=0A=
+Release Artefact: meta-mingw-a2065f321a3dbca1e69f070502917c76653d9105=0A=
+sha: 02042144a265ca5a25a8345688bb626636639a96f33d2b7b8c581edcf2d8df4e=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/meta-mingw-a=
+2065f321a3dbca1e69f070502917c76653d9105.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/meta-mingw-a2065f3=
+21a3dbca1e69f070502917c76653d9105.tar.bz2=0A=
+=0A=
+Repository Name: bitbake=0A=
+Repository Location: https://git.openembedded.org/bitbake=0A=
+Branch: 2.8=0A=
+Tag: yocto-5.0.22=0A=
+Git Revision: 6b443060ee96a62efb94723c97f22b51c9b20507=0A=
+Release Artefact: bitbake-6b443060ee96a62efb94723c97f22b51c9b20507=0A=
+sha: e35f7408f806c151b4be0e768a4d7e5fb4f2b5e7fbe5048c599a358265e56c76=0A=
+Download Locations:=0A=
+https://downloads.yoctoproject.org/releases/yocto/yocto-5.0.22/bitbake-6b44=
+3060ee96a62efb94723c97f22b51c9b20507.tar.bz2=0A=
+https://mirrors.edge.kernel.org/yocto/yocto/yocto-5.0.22/bitbake-6b443060ee=
+96a62efb94723c97f22b51c9b20507.tar.bz2=0A=
+=0A=
+=0A=
+---------------=0A=
+ Contributors=0A=
+---------------=0A=
+=0A=
+Thanks to the following people who contributed to this release:=0A=
+=0A=
+Adarsh Jagadish Kamini=0A=
+Alexander Kanavin=0A=
+Alexander Yurkov=0A=
+Anders Heimer=0A=
+Ankur Tyagi=0A=
+Antonin Godard=0A=
+Arpit Patel=0A=
+Babanpreet Singh=0A=
+Benhur Tessele=0A=
+Bruce Ashfield=0A=
+Colin Pinnell McAllister=0A=
+Darsh Kelaiya=0A=
+Deepak Rathore=0A=
+Devansh Patel=0A=
+Erik Lindsten=0A=
+Fabien Thomas=0A=
+Ga=EBl PORTAY=0A=
+Hetvi Thakar=0A=
+Jaipaul Cheernam=0A=
+Jakub Szczudlo (Nokia)=0A=
+Jo=E3o Marcos Costa (Schneider Electric)=0A=
+Khem Raj=0A=
+Kris Gavvala=0A=
+Lee Chee Yang=0A=
+Leon Anavi=0A=
+Paul Barker=0A=
+Peter Marko=0A=
+Prasanth R=0A=
+Richard Purdie=0A=
+Rohini Sangam=0A=
+Ross Burton=0A=
+Sunil Dora=0A=
+Suresh H A=0A=
+Theo GAIGE=0A=
+Tim Orling=0A=
+Trevor Woerner=0A=
+Vijay Anusuri=0A=
+Wadim Mueller=0A=
+Wang Mingyu=0A=
+Yoann Congal=0A=
+Yogita Urade=0A=
+=0A=
+---------------=0A=
+ Known Issues=0A=
+---------------=0A=
+N/A=0A=
+=0A=
+=0A=
+---------------=0A=
+Security Fixes=0A=
+---------------=0A=
+alsa-lib: Fix CVE-2026-90781=0A=
+apr-util: Fix CVE-2025-49506 CVE-2026-32327 CVE-2026-34501 CVE-2026-34502=
+=0A=
+apr-util: Ignore CVE-2026-34191=0A=
+aspell: Fix CVE-2026-75818 CVE-2026-75819 CVE-2026-75820 CVE-2026-103658=0A=
+bind: Fix CVE-2026-19667=0A=
+bison: Fix CVE-2026-56390=0A=
+boost: Fix CVE-2023-34399=0A=
+curl: Fix CVE-2026-7168 CVE-2026-8286 CVE-2026-18924 CVE-2026-80230 CVE-202=
+6-86409 CVE-2026-87864 CVE-2026-92388 CVE-2026-92389=0A=
+curl: ignore CVE-2026-8924 CVE-2026-9547 CVE-2026-19931 CVE-2026-12064=0A=
+dhcpcd: Fix CVE-2025-70102=0A=
+dhcpcd: Ignore CVE-2026-56116=0A=
+dropbear: Fix CVE-2026-35385=0A=
+dropbear: Fix CVE-2019-6111 (follow-up fixes)=0A=
+expat: Fix CVE-2026-66046 CVE-2026-76641 CVE-2026-76956 CVE-2026-76957 CVE-=
+2026-77214 CVE-2026-93990 CVE-2026-102633=0A=
+ffmpeg: Fix CVE-2026-40962=0A=
+gcc: Fix CVE-2026-102010=0A=
+glib-2.0: Fix CVE-2026-15588 CVE-2026-16118=0A=
+glibc: Fix CVE-2026-5450 CVE-2026-5928 CVE-2026-6368 CVE-2026-6791 CVE-2026=
+-8674 CVE-2026-18374 CVE-2026-19499 CVE-2026-19542 CVE-2026-77117 CVE-2026-=
+80489 CVE-2026-84243 CVE-2026-86805 CVE-2026-89092 CVE-2026-95818 CVE-2026-=
+97399=0A=
+gnupg: Fix CVE-2026-57062 CVE-2026-105712=0A=
+gnutls: Fix CVE-2026-5260 CVE-2026-42012 CVE-2026-42013 CVE-2026-42014 CVE-=
+2026-42015=0A=
+go: Fix CVE-2026-33814 CVE-2026-56862=0A=
+gstreamer1.0-plugins-bad: Fix CVE-2026-3082=0A=
+libarchive: Fix CVE-2026-15028=0A=
+libpcap: Fix CVE-2026-0799 CVE-2026-6244 CVE-2026-6554 CVE-2026-18238 CVE-2=
+026-18313 CVE-2026-31911 CVE-2026-31912=0A=
+libpng: Fix CVE-2026-46675=0A=
+libsndfile1: Fix CVE-2024-50613 CVE-2025-52194 CVE-2026-109828=0A=
+libsolv: Fix CVE-2026-48863=0A=
+libxml2: Fix CVE-2026-74860 CVE-2026-86137 CVE-2026-86138 CVE-2026-86140 CV=
+E-2026-86141 CVE-2026-86142 CVE-2026-86143 CVE-2026-86144=0A=
+libxml2: Ignore CVE-2026-86139=0A=
+linux-yocto/6.6: Fix CVE-2023-52586 CVE-2023-52590 CVE-2024-14040 CVE-2024-=
+26948 CVE-2024-27010 CVE-2024-38608 CVE-2024-39478 CVE-2024-40979 CVE-2024-=
+40999 CVE-2024-41008 CVE-2024-41023 CVE-2024-41045 CVE-2024-41082 CVE-2024-=
+41085 CVE-2024-41932 CVE-2024-42067 CVE-2024-42068 CVE-2024-42107 CVE-2024-=
+42123 CVE-2024-42139 CVE-2024-42155 CVE-2024-42162 CVE-2024-42317 CVE-2024-=
+43819 CVE-2024-43824 CVE-2024-44951 CVE-2024-46681 CVE-2024-46730 CVE-2024-=
+46754 CVE-2024-46775 CVE-2024-46808 CVE-2024-46834 CVE-2024-46842 CVE-2024-=
+47661 CVE-2024-47702 CVE-2024-47794 CVE-2024-49885 CVE-2024-49888 CVE-2024-=
+49918 CVE-2024-49920 CVE-2024-49921 CVE-2024-49922 CVE-2024-49940 CVE-2024-=
+49945 CVE-2024-49970 CVE-2024-50289 CVE-2024-52560 CVE-2024-53051 CVE-2024-=
+53056 CVE-2024-53090 CVE-2024-53114 CVE-2024-53147 CVE-2024-53187 CVE-2024-=
+53201 CVE-2024-53219 CVE-2024-56544 CVE-2024-56702 CVE-2024-56712 CVE-2024-=
+56742 CVE-2024-57804 CVE-2024-57809 CVE-2024-57857 CVE-2024-57974 CVE-2024-=
+57975 CVE-2024-57976 CVE-2024-57999 CVE-2024-58006 CVE-2024-58012 CVE-2024-=
+58094 CVE-2024-58095 CVE-2025-21635 CVE-2025-21649 CVE-2025-21650 CVE-2025-=
+21651 CVE-2025-21696 CVE-2025-21714 CVE-2025-21722 CVE-2025-21723 CVE-2025-=
+21729 CVE-2025-21768 CVE-2025-21801 CVE-2025-21825 CVE-2025-21870 CVE-2025-=
+21885 CVE-2025-21888 CVE-2025-21892 CVE-2025-21927 CVE-2025-21961 CVE-2025-=
+21972 CVE-2025-21976 CVE-2025-22039 CVE-2025-22070 CVE-2025-22101 CVE-2025-=
+22104 CVE-2025-22109 CVE-2025-22113 CVE-2025-22115 CVE-2025-22124 CVE-2025-=
+22127 CVE-2025-23129 CVE-2025-23133 CVE-2025-23135 CVE-2025-37743 CVE-2025-=
+37747 CVE-2025-37759 CVE-2025-37802 CVE-2025-37806 CVE-2025-37807 CVE-2025-=
+37833 CVE-2025-37856 CVE-2025-37860 CVE-2025-37861 CVE-2025-37870 CVE-2025-=
+37977 CVE-2025-38029 CVE-2025-38041 CVE-2025-38042 CVE-2025-38060 CVE-2025-=
+38064 CVE-2025-38069 CVE-2025-38096 CVE-2025-38132 CVE-2025-38203 CVE-2025-=
+38204 CVE-2025-38206 CVE-2025-38237 CVE-2025-38261 CVE-2025-38264 CVE-2025-=
+38272 CVE-2025-38279 CVE-2025-38292 CVE-2025-38303 CVE-2025-38359 CVE-2025-=
+38414 CVE-2025-38507 CVE-2025-38582 CVE-2025-38591 CVE-2025-38595 CVE-2025-=
+38597 CVE-2025-38605 CVE-2025-38636 CVE-2025-38656 CVE-2025-38660 CVE-2025-=
+38705 CVE-2025-38722 CVE-2025-39677 CVE-2025-39705 CVE-2025-39732 CVE-2025-=
+39754 CVE-2025-39789 CVE-2025-39810 CVE-2025-39829 CVE-2025-39833 CVE-2025-=
+39850 CVE-2025-39851 CVE-2025-39859 CVE-2025-39862 CVE-2025-39910 CVE-2025-=
+39925 CVE-2025-39927 CVE-2025-39933 CVE-2025-39940 CVE-2025-39948 CVE-2025-=
+39958 CVE-2025-39990 CVE-2025-40003 CVE-2025-40054 CVE-2025-40057 CVE-2025-=
+40064 CVE-2025-40065 CVE-2025-40074 CVE-2025-40075 CVE-2025-40097 CVE-2025-=
+40102 CVE-2025-40136 CVE-2025-40139 CVE-2025-40158 CVE-2025-40168 CVE-2025-=
+40170 CVE-2025-40180 CVE-2025-40213 CVE-2025-40289 CVE-2025-40325 CVE-2025-=
+40338 CVE-2025-68175 CVE-2025-68188 CVE-2025-68190 CVE-2025-68201 CVE-2025-=
+68209 CVE-2025-68230 CVE-2025-68236 CVE-2025-68251 CVE-2025-68311 CVE-2025-=
+68324 CVE-2025-68356 CVE-2025-68374 CVE-2025-68376 CVE-2025-68378 CVE-2025-=
+68729 CVE-2025-68745 CVE-2025-68822 CVE-2025-71072 CVE-2025-71073 CVE-2025-=
+71074 CVE-2025-71109 CVE-2025-71225 CVE-2025-71227 CVE-2025-71272 CVE-2025-=
+71273 CVE-2025-71285 CVE-2025-71313 CVE-2026-22996 CVE-2026-23035 CVE-2026-=
+23137 CVE-2026-23191 CVE-2026-23207 CVE-2026-23208 CVE-2026-23213 CVE-2026-=
+23214 CVE-2026-23226 CVE-2026-23247 CVE-2026-23276 CVE-2026-23327 CVE-2026-=
+23361 CVE-2026-23371 CVE-2026-23377 CVE-2026-23383 CVE-2026-23459 CVE-2026-=
+23472 CVE-2026-31410 CVE-2026-31420 CVE-2026-31462 CVE-2026-31487 CVE-2026-=
+31493 CVE-2026-31505 CVE-2026-31506 CVE-2026-31530 CVE-2026-31531 CVE-2026-=
+31557 CVE-2026-31560 CVE-2026-31568 CVE-2026-31592 CVE-2026-31606 CVE-2026-=
+31630 CVE-2026-31645 CVE-2026-31663 CVE-2026-31677 CVE-2026-31706 CVE-2026-=
+31722 CVE-2026-31723 CVE-2026-31724 CVE-2026-31725 CVE-2026-31767 CVE-2026-=
+31771 CVE-2026-43009 CVE-2026-43022 CVE-2026-43036 CVE-2026-43042 CVE-2026-=
+43048 CVE-2026-43049 CVE-2026-43059 CVE-2026-43073 CVE-2026-43083 CVE-2026-=
+43101 CVE-2026-43107 CVE-2026-43118 CVE-2026-43125 CVE-2026-43126 CVE-2026-=
+43127 CVE-2026-43153 CVE-2026-43172 CVE-2026-43185 CVE-2026-43197 CVE-2026-=
+43198 CVE-2026-43199 CVE-2026-43204 CVE-2026-43213 CVE-2026-43234 CVE-2026-=
+43244 CVE-2026-43248 CVE-2026-43249 CVE-2026-43250 CVE-2026-43258 CVE-2026-=
+43294 CVE-2026-43298 CVE-2026-43299 CVE-2026-43308 CVE-2026-43310 CVE-2026-=
+43317 CVE-2026-43338 CVE-2026-43344 CVE-2026-43352 CVE-2026-43353 CVE-2026-=
+43414 CVE-2026-43443 CVE-2026-43464 CVE-2026-43465 CVE-2026-45859 CVE-2026-=
+45861 CVE-2026-45877 CVE-2026-45893 CVE-2026-45894 CVE-2026-45897 CVE-2026-=
+45901 CVE-2026-45917 CVE-2026-45932 CVE-2026-45934 CVE-2026-45940 CVE-2026-=
+45943 CVE-2026-45944 CVE-2026-45949 CVE-2026-45961 CVE-2026-45963 CVE-2026-=
+45973 CVE-2026-46014 CVE-2026-46032 CVE-2026-46059 CVE-2026-46066 CVE-2026-=
+46071 CVE-2026-46076 CVE-2026-46090 CVE-2026-46130 CVE-2026-46148 CVE-2026-=
+46157 CVE-2026-46171 CVE-2026-46175 CVE-2026-46181 CVE-2026-46200 CVE-2026-=
+46241 CVE-2026-46245 CVE-2026-46254 CVE-2026-46272 CVE-2026-46282 CVE-2026-=
+46302 CVE-2026-46324 CVE-2026-46325 CVE-2026-46330 CVE-2026-52937 CVE-2026-=
+52956 CVE-2026-52961 CVE-2026-52988 CVE-2026-52990 CVE-2026-52991 CVE-2026-=
+53000 CVE-2026-53005 CVE-2026-53009 CVE-2026-53010 CVE-2026-53015 CVE-2026-=
+53017 CVE-2026-53018 CVE-2026-53024 CVE-2026-53025 CVE-2026-53053 CVE-2026-=
+53070 CVE-2026-53078 CVE-2026-53089 CVE-2026-53091 CVE-2026-53097 CVE-2026-=
+53102 CVE-2026-53108 CVE-2026-53109 CVE-2026-53113 CVE-2026-53115 CVE-2026-=
+53118 CVE-2026-53120 CVE-2026-53122 CVE-2026-53129 CVE-2026-53156 CVE-2026-=
+53178 CVE-2026-53179 CVE-2026-53220 CVE-2026-53224 CVE-2026-53226 CVE-2026-=
+53229 CVE-2026-53258 CVE-2026-53262 CVE-2026-53272 CVE-2026-53284 CVE-2026-=
+53292 CVE-2026-53297 CVE-2026-53313 CVE-2026-53317 CVE-2026-53330 CVE-2026-=
+53377 CVE-2026-53401 CVE-2026-63811 CVE-2026-63825 CVE-2026-63853 CVE-2026-=
+63879 CVE-2026-63940 CVE-2026-63962 CVE-2026-63963 CVE-2026-63974 CVE-2026-=
+63978 CVE-2026-63979 CVE-2026-63999 CVE-2026-64001 CVE-2026-64017 CVE-2026-=
+64036 CVE-2026-64038 CVE-2026-64070 CVE-2026-64076 CVE-2026-64077 CVE-2026-=
+64079 CVE-2026-64082 CVE-2026-64117 CVE-2026-64138 CVE-2026-64146 CVE-2026-=
+64154 CVE-2026-64190 CVE-2026-64210 CVE-2026-64213 CVE-2026-64241 CVE-2026-=
+64305 CVE-2026-64320 CVE-2026-64341 CVE-2026-64377 CVE-2026-64388 CVE-2026-=
+64389 CVE-2026-64391 CVE-2026-64400 CVE-2026-64481 CVE-2026-64523 CVE-2026-=
+64539 CVE-2026-64581 CVE-2026-68081 CVE-2026-68082 CVE-2026-68083 CVE-2026-=
+68118 CVE-2026-68132 CVE-2026-68136 CVE-2026-68138 CVE-2026-68145 CVE-2026-=
+68159 CVE-2026-68166 CVE-2026-68185 CVE-2026-68203 CVE-2026-68233 CVE-2026-=
+68238 CVE-2026-68241 CVE-2026-68242 CVE-2026-68247 CVE-2026-68258 CVE-2026-=
+68273 CVE-2026-68286 CVE-2026-68287 CVE-2026-68288 CVE-2026-68289 CVE-2026-=
+68293 CVE-2026-68303 CVE-2026-68312 CVE-2026-68318 CVE-2026-68323 CVE-2026-=
+68396 CVE-2026-68399 CVE-2026-68401 CVE-2026-68404 CVE-2026-68408 CVE-2026-=
+68409 CVE-2026-68418 CVE-2026-68426 CVE-2026-68431 CVE-2026-68435 CVE-2026-=
+68441 CVE-2026-68448 CVE-2026-68453 CVE-2026-68471 CVE-2026-72073 CVE-2026-=
+72098 CVE-2026-72130 CVE-2026-72131 CVE-2026-72162 CVE-2026-72168 CVE-2026-=
+72198 CVE-2026-72200 CVE-2026-72203 CVE-2026-72213 CVE-2026-72288 CVE-2026-=
+72320 CVE-2026-72321 CVE-2026-72324 CVE-2026-72325 CVE-2026-72329 CVE-2026-=
+72334 CVE-2026-72337 CVE-2026-72341 CVE-2026-72352 CVE-2026-72375 CVE-2026-=
+72380 CVE-2026-72383 CVE-2026-72397 CVE-2026-72398 CVE-2026-72402 CVE-2026-=
+72404 CVE-2026-72405 CVE-2026-72413 CVE-2026-72420 CVE-2026-72423 CVE-2026-=
+72438 CVE-2026-72439 CVE-2026-72440 CVE-2026-72469 CVE-2026-72485 CVE-2026-=
+72488 CVE-2026-72494 CVE-2026-72495 CVE-2026-72496 CVE-2026-72501 CVE-2026-=
+74257 CVE-2026-74258 CVE-2026-74261 CVE-2026-74264 CVE-2026-74268 CVE-2026-=
+74269 CVE-2026-74272 CVE-2026-74273 CVE-2026-74278 CVE-2026-74289 CVE-2026-=
+74291 CVE-2026-74294 CVE-2026-74302 CVE-2026-74307 CVE-2026-74317 CVE-2026-=
+74318 CVE-2026-74334 CVE-2026-74338 CVE-2026-74344 CVE-2026-74345 CVE-2026-=
+74347 CVE-2026-74350 CVE-2026-74356 CVE-2026-74368 CVE-2026-74373 CVE-2026-=
+74374 CVE-2026-74375 CVE-2026-74386 CVE-2026-74388 CVE-2026-74389 CVE-2026-=
+74405 CVE-2026-74407 CVE-2026-74450 CVE-2026-74466 CVE-2026-74474 CVE-2026-=
+74476 CVE-2026-74479 CVE-2026-74487 CVE-2026-74494 CVE-2026-74496 CVE-2026-=
+74509 CVE-2026-74514 CVE-2026-74521 CVE-2026-74527 CVE-2026-74537 CVE-2026-=
+74543 CVE-2026-74544 CVE-2026-74560 CVE-2026-74565 CVE-2026-74571 CVE-2026-=
+74580 CVE-2026-74582 CVE-2026-74583 CVE-2026-74585 CVE-2026-74586 CVE-2026-=
+74587 CVE-2026-74588 CVE-2026-74589 CVE-2026-74594 CVE-2026-74595 CVE-2026-=
+74597 CVE-2026-74598 CVE-2026-74599 CVE-2026-74600 CVE-2026-74601 CVE-2026-=
+74603 CVE-2026-74604 CVE-2026-74605 CVE-2026-74606 CVE-2026-74607 CVE-2026-=
+74608 CVE-2026-74609 CVE-2026-74610 CVE-2026-74611 CVE-2026-74612 CVE-2026-=
+74613 CVE-2026-74614 CVE-2026-74615 CVE-2026-74616 CVE-2026-74619 CVE-2026-=
+74620 CVE-2026-74621 CVE-2026-74622 CVE-2026-74623 CVE-2026-74624 CVE-2026-=
+74625 CVE-2026-74626 CVE-2026-74628 CVE-2026-74630 CVE-2026-74631 CVE-2026-=
+74632 CVE-2026-74635 CVE-2026-74636 CVE-2026-74637 CVE-2026-74641 CVE-2026-=
+74642 CVE-2026-74646 CVE-2026-74647 CVE-2026-74648 CVE-2026-74649 CVE-2026-=
+74650 CVE-2026-74651 CVE-2026-74653 CVE-2026-74654 CVE-2026-74655 CVE-2026-=
+74656 CVE-2026-74657 CVE-2026-74658 CVE-2026-74659 CVE-2026-74660 CVE-2026-=
+74661 CVE-2026-74662 CVE-2026-74663 CVE-2026-74664 CVE-2026-74666 CVE-2026-=
+74667 CVE-2026-74668 CVE-2026-74669 CVE-2026-74670 CVE-2026-74671 CVE-2026-=
+74672 CVE-2026-74673 CVE-2026-74675 CVE-2026-74676 CVE-2026-74678 CVE-2026-=
+74679 CVE-2026-74680 CVE-2026-74682 CVE-2026-74683 CVE-2026-74684 CVE-2026-=
+74687 CVE-2026-74688 CVE-2026-74689 CVE-2026-74690 CVE-2026-74691 CVE-2026-=
+74692 CVE-2026-74693 CVE-2026-74694 CVE-2026-74695 CVE-2026-74696 CVE-2026-=
+74697 CVE-2026-74700 CVE-2026-74701 CVE-2026-74704 CVE-2026-74705 CVE-2026-=
+74711 CVE-2026-74713 CVE-2026-74714 CVE-2026-74715 CVE-2026-74717 CVE-2026-=
+74718 CVE-2026-74719 CVE-2026-74720 CVE-2026-74722 CVE-2026-74723 CVE-2026-=
+74724 CVE-2026-74726=0A=
+linux-yocto/6.6: Fix (cont.) CVE-2026-74729 CVE-2026-74730 CVE-2026-74733 C=
+VE-2026-74734 CVE-2026-74735 CVE-2026-74736 CVE-2026-74737 CVE-2026-74739 C=
+VE-2026-74740 CVE-2026-74743 CVE-2026-74744 CVE-2026-74746 CVE-2026-74747 C=
+VE-2026-74748 CVE-2026-74752 CVE-2026-74753 CVE-2026-74754 CVE-2026-80521 C=
+VE-2026-80526 CVE-2026-80527 CVE-2026-80528 CVE-2026-80529 CVE-2026-80534 C=
+VE-2026-80536 CVE-2026-80539 CVE-2026-80540 CVE-2026-80541 CVE-2026-80547 C=
+VE-2026-80548 CVE-2026-80549 CVE-2026-80550 CVE-2026-80551 CVE-2026-80552 C=
+VE-2026-80553 CVE-2026-80554 CVE-2026-80555 CVE-2026-80557 CVE-2026-80558 C=
+VE-2026-80559 CVE-2026-80560 CVE-2026-80561 CVE-2026-80562 CVE-2026-80565 C=
+VE-2026-80566 CVE-2026-80567 CVE-2026-80568 CVE-2026-80569 CVE-2026-80570 C=
+VE-2026-80572 CVE-2026-80573 CVE-2026-80574 CVE-2026-80576 CVE-2026-80578 C=
+VE-2026-80581 CVE-2026-80583 CVE-2026-80584 CVE-2026-80585 CVE-2026-80586 C=
+VE-2026-80587 CVE-2026-80589 CVE-2026-80590 CVE-2026-80607 CVE-2026-80611 C=
+VE-2026-80616 CVE-2026-80623 CVE-2026-80628 CVE-2026-80629 CVE-2026-80631 C=
+VE-2026-80634 CVE-2026-80637 CVE-2026-80643 CVE-2026-80650 CVE-2026-80653 C=
+VE-2026-80654 CVE-2026-80662 CVE-2026-80668 CVE-2026-80671 CVE-2026-80676 C=
+VE-2026-80686 CVE-2026-80689 CVE-2026-80692 CVE-2026-80694 CVE-2026-80695 C=
+VE-2026-80698 CVE-2026-80704 CVE-2026-80708 CVE-2026-80715 CVE-2026-80725 C=
+VE-2026-80728 CVE-2026-80730 CVE-2026-80731 CVE-2026-80732 CVE-2026-80733 C=
+VE-2026-80737 CVE-2026-80738 CVE-2026-80739 CVE-2026-80742 CVE-2026-80743 C=
+VE-2026-80744 CVE-2026-80747 CVE-2026-80752 CVE-2026-80754 CVE-2026-80755 C=
+VE-2026-80756 CVE-2026-80757 CVE-2026-80761 CVE-2026-80762 CVE-2026-80763 C=
+VE-2026-80764 CVE-2026-80765 CVE-2026-80766 CVE-2026-80767 CVE-2026-80768 C=
+VE-2026-80770 CVE-2026-80772 CVE-2026-80780 CVE-2026-80781 CVE-2026-80782 C=
+VE-2026-80783 CVE-2026-80784 CVE-2026-80786 CVE-2026-80788 CVE-2026-80789 C=
+VE-2026-80790 CVE-2026-80791 CVE-2026-80792 CVE-2026-80793 CVE-2026-80794 C=
+VE-2026-80795 CVE-2026-80796 CVE-2026-80797 CVE-2026-80798 CVE-2026-80799 C=
+VE-2026-80800 CVE-2026-80801 CVE-2026-80802 CVE-2026-80803 CVE-2026-80805 C=
+VE-2026-80806 CVE-2026-80807 CVE-2026-80808 CVE-2026-80809 CVE-2026-80812 C=
+VE-2026-80814 CVE-2026-80819 CVE-2026-80823 CVE-2026-80824 CVE-2026-80826 C=
+VE-2026-80827 CVE-2026-80828 CVE-2026-80829 CVE-2026-80830 CVE-2026-80831 C=
+VE-2026-80832 CVE-2026-80833 CVE-2026-80834 CVE-2026-80836 CVE-2026-80837 C=
+VE-2026-80840 CVE-2026-80841 CVE-2026-80842 CVE-2026-80843 CVE-2026-80844 C=
+VE-2026-80846 CVE-2026-80847 CVE-2026-80848 CVE-2026-80851 CVE-2026-80852 C=
+VE-2026-80854 CVE-2026-80855 CVE-2026-80856 CVE-2026-80861 CVE-2026-80863 C=
+VE-2026-80864 CVE-2026-80866 CVE-2026-80884 CVE-2026-80904 CVE-2026-80905 C=
+VE-2026-80906 CVE-2026-80907 CVE-2026-80908 CVE-2026-80909 CVE-2026-80910 C=
+VE-2026-80911 CVE-2026-80912 CVE-2026-80913 CVE-2026-80914 CVE-2026-80916 C=
+VE-2026-80917 CVE-2026-80918 CVE-2026-80921 CVE-2026-80923 CVE-2026-80925 C=
+VE-2026-80926 CVE-2026-80928 CVE-2026-80930 CVE-2026-80931 CVE-2026-80932 C=
+VE-2026-80933 CVE-2026-80935 CVE-2026-80937 CVE-2026-80938 CVE-2026-80941 C=
+VE-2026-80944 CVE-2026-80947 CVE-2026-80948 CVE-2026-80949 CVE-2026-80951 C=
+VE-2026-80952 CVE-2026-80963 CVE-2026-80964 CVE-2026-80965 CVE-2026-80966 C=
+VE-2026-80967 CVE-2026-80968 CVE-2026-80969 CVE-2026-80971 CVE-2026-80972 C=
+VE-2026-80973 CVE-2026-80974 CVE-2026-80976 CVE-2026-80977 CVE-2026-80978 C=
+VE-2026-80979 CVE-2026-80980 CVE-2026-80982 CVE-2026-80983 CVE-2026-80984 C=
+VE-2026-80987 CVE-2026-80988 CVE-2026-80989 CVE-2026-80990 CVE-2026-80991 C=
+VE-2026-80992 CVE-2026-80994 CVE-2026-80996 CVE-2026-81000 CVE-2026-81001 C=
+VE-2026-81002 CVE-2026-81003 CVE-2026-81005 CVE-2026-81007 CVE-2026-81008 C=
+VE-2026-81011 CVE-2026-81012 CVE-2026-81013 CVE-2026-81014 CVE-2026-81016 C=
+VE-2026-81017 CVE-2026-89437 CVE-2026-89438 CVE-2026-89439 CVE-2026-89440 C=
+VE-2026-89441 CVE-2026-89442 CVE-2026-89443 CVE-2026-89444 CVE-2026-89448 C=
+VE-2026-89451 CVE-2026-89452 CVE-2026-89456 CVE-2026-89457 CVE-2026-89458 C=
+VE-2026-89460 CVE-2026-89461 CVE-2026-89462 CVE-2026-89463 CVE-2026-89464 C=
+VE-2026-89465 CVE-2026-89466 CVE-2026-89467 CVE-2026-89468 CVE-2026-89469 C=
+VE-2026-89470 CVE-2026-89471 CVE-2026-89472 CVE-2026-89473 CVE-2026-89474 C=
+VE-2026-89475 CVE-2026-89476 CVE-2026-89477 CVE-2026-89478 CVE-2026-89479 C=
+VE-2026-89480 CVE-2026-89481 CVE-2026-89482 CVE-2026-89483 CVE-2026-89484 C=
+VE-2026-89485 CVE-2026-89487 CVE-2026-89488 CVE-2026-89489 CVE-2026-89490 C=
+VE-2026-89491 CVE-2026-89492 CVE-2026-89493 CVE-2026-89494 CVE-2026-89495 C=
+VE-2026-89496 CVE-2026-89497 CVE-2026-89498 CVE-2026-89504 CVE-2026-89508 C=
+VE-2026-89510 CVE-2026-89511 CVE-2026-89512 CVE-2026-89515 CVE-2026-89520 C=
+VE-2026-89524 CVE-2026-89525 CVE-2026-89526 CVE-2026-89527 CVE-2026-89528 C=
+VE-2026-89530 CVE-2026-89531 CVE-2026-89532 CVE-2026-89533 CVE-2026-89536 C=
+VE-2026-89537 CVE-2026-89538 CVE-2026-89539 CVE-2026-89540 CVE-2026-89541 C=
+VE-2026-89542 CVE-2026-89543 CVE-2026-89544 CVE-2026-89547 CVE-2026-89548 C=
+VE-2026-89549 CVE-2026-89550 CVE-2026-89551 CVE-2026-89552 CVE-2026-89553 C=
+VE-2026-89554 CVE-2026-89555 CVE-2026-89557 CVE-2026-89559 CVE-2026-89560 C=
+VE-2026-89561 CVE-2026-89562 CVE-2026-89563 CVE-2026-89564 CVE-2026-89565 C=
+VE-2026-89566 CVE-2026-89567 CVE-2026-89569 CVE-2026-89572 CVE-2026-89573 C=
+VE-2026-89574 CVE-2026-89575 CVE-2026-89576 CVE-2026-89579 CVE-2026-89580 C=
+VE-2026-89582 CVE-2026-89583 CVE-2026-89585 CVE-2026-89586 CVE-2026-89587 C=
+VE-2026-89594 CVE-2026-89595 CVE-2026-89596 CVE-2026-89597 CVE-2026-89598 C=
+VE-2026-89599 CVE-2026-89601 CVE-2026-89604 CVE-2026-89605 CVE-2026-89606 C=
+VE-2026-89607 CVE-2026-89608 CVE-2026-89609 CVE-2026-89615 CVE-2026-89616 C=
+VE-2026-89617 CVE-2026-89618 CVE-2026-89621 CVE-2026-89622 CVE-2026-89623 C=
+VE-2026-89624 CVE-2026-89625 CVE-2026-89626 CVE-2026-89627 CVE-2026-89628 C=
+VE-2026-89631 CVE-2026-89632 CVE-2026-89633 CVE-2026-89634 CVE-2026-89636 C=
+VE-2026-89638 CVE-2026-89640 CVE-2026-89642 CVE-2026-89643 CVE-2026-89644 C=
+VE-2026-89645 CVE-2026-89647 CVE-2026-89648 CVE-2026-89649 CVE-2026-89650 C=
+VE-2026-89652 CVE-2026-89653 CVE-2026-89654 CVE-2026-89655 CVE-2026-89656 C=
+VE-2026-89657 CVE-2026-89659 CVE-2026-89662 CVE-2026-89663 CVE-2026-89665 C=
+VE-2026-89666 CVE-2026-89669 CVE-2026-89671 CVE-2026-89672 CVE-2026-89673 C=
+VE-2026-89674 CVE-2026-89676 CVE-2026-89680 CVE-2026-89682 CVE-2026-89684 C=
+VE-2026-89685 CVE-2026-89686 CVE-2026-89693 CVE-2026-89694 CVE-2026-89696 C=
+VE-2026-89697 CVE-2026-89699 CVE-2026-89702 CVE-2026-89704 CVE-2026-89706 C=
+VE-2026-89707 CVE-2026-89709 CVE-2026-89710 CVE-2026-89711 CVE-2026-89712 C=
+VE-2026-89713 CVE-2026-89717 CVE-2026-89718 CVE-2026-89719 CVE-2026-89720 C=
+VE-2026-89723 CVE-2026-89724 CVE-2026-89725 CVE-2026-89726 CVE-2026-89729 C=
+VE-2026-89730 CVE-2026-89732 CVE-2026-89733 CVE-2026-89735 CVE-2026-89736 C=
+VE-2026-89738 CVE-2026-89740 CVE-2026-89741 CVE-2026-89742 CVE-2026-89744 C=
+VE-2026-89746 CVE-2026-89749 CVE-2026-89750 CVE-2026-89751 CVE-2026-89752 C=
+VE-2026-89753 CVE-2026-89755 CVE-2026-89756 CVE-2026-89757 CVE-2026-89759 C=
+VE-2026-89761 CVE-2026-89762 CVE-2026-89763 CVE-2026-89765 CVE-2026-89776 C=
+VE-2026-89777 CVE-2026-89778 CVE-2026-89779 CVE-2026-89780 CVE-2026-89781 C=
+VE-2026-89782 CVE-2026-89783 CVE-2026-89784 CVE-2026-89785 CVE-2026-89786 C=
+VE-2026-89787 CVE-2026-89788 CVE-2026-89789 CVE-2026-89792 CVE-2026-89793 C=
+VE-2026-89794 CVE-2026-89795 CVE-2026-89796 CVE-2026-89799 CVE-2026-89800 C=
+VE-2026-89801 CVE-2026-89802 CVE-2026-89803 CVE-2026-89806 CVE-2026-89808 C=
+VE-2026-89810 CVE-2026-89811 CVE-2026-89813 CVE-2026-89816 CVE-2026-89817 C=
+VE-2026-89818 CVE-2026-89821 CVE-2026-89822 CVE-2026-89823 CVE-2026-89824 C=
+VE-2026-89827 CVE-2026-89832 CVE-2026-89833 CVE-2026-89834 CVE-2026-89835 C=
+VE-2026-89837 CVE-2026-89838 CVE-2026-89839 CVE-2026-89840 CVE-2026-89842 C=
+VE-2026-89843 CVE-2026-89844 CVE-2026-89845 CVE-2026-89846 CVE-2026-89847 C=
+VE-2026-89848 CVE-2026-89849 CVE-2026-89850 CVE-2026-89851 CVE-2026-89852 C=
+VE-2026-89853 CVE-2026-89854 CVE-2026-89855 CVE-2026-89856 CVE-2026-89857 C=
+VE-2026-89858 CVE-2026-89859 CVE-2026-89860 CVE-2026-89861 CVE-2026-89863 C=
+VE-2026-89864 CVE-2026-89865 CVE-2026-89870 CVE-2026-89871 CVE-2026-89872 C=
+VE-2026-89874 CVE-2026-89876 CVE-2026-89877 CVE-2026-89878 CVE-2026-89879 C=
+VE-2026-89880 CVE-2026-89881 CVE-2026-89883 CVE-2026-89884 CVE-2026-89887 C=
+VE-2026-89888 CVE-2026-89890 CVE-2026-89891 CVE-2026-89892 CVE-2026-89893 C=
+VE-2026-89894 CVE-2026-89895 CVE-2026-89896 CVE-2026-89897 CVE-2026-89900 C=
+VE-2026-89901 CVE-2026-89902 CVE-2026-89903 CVE-2026-89906 CVE-2026-89912 C=
+VE-2026-89920 CVE-2026-89921 CVE-2026-89922 CVE-2026-89923 CVE-2026-89924 C=
+VE-2026-89925 CVE-2026-89926 CVE-2026-89927 CVE-2026-89929 CVE-2026-89930 C=
+VE-2026-89932 CVE-2026-89933 CVE-2026-89934 CVE-2026-89936 CVE-2026-89937 C=
+VE-2026-89938 CVE-2026-89939 CVE-2026-89944 CVE-2026-89945 CVE-2026-89946 C=
+VE-2026-89947 CVE-2026-89948 CVE-2026-89949 CVE-2026-89951 CVE-2026-89952 C=
+VE-2026-89953 CVE-2026-89954 CVE-2026-89955 CVE-2026-89956 CVE-2026-89957 C=
+VE-2026-89958 CVE-2026-89959 CVE-2026-89960 CVE-2026-89961 CVE-2026-89962 C=
+VE-2026-89964 CVE-2026-89965 CVE-2026-89968 CVE-2026-89969 CVE-2026-89970 C=
+VE-2026-89972 CVE-2026-89973 CVE-2026-89975 CVE-2026-89979 CVE-2026-89980 C=
+VE-2026-89982 CVE-2026-89983 CVE-2026-89984 CVE-2026-89987 CVE-2026-89988 C=
+VE-2026-89989 CVE-2026-89992 CVE-2026-89993 CVE-2026-89995 CVE-2026-89996 C=
+VE-2026-89997 CVE-2026-89998 CVE-2026-89999 CVE-2026-90000 CVE-2026-90002 C=
+VE-2026-90003 CVE-2026-90007 CVE-2026-90011 CVE-2026-90013 CVE-2026-90015 C=
+VE-2026-90016 CVE-2026-90017 CVE-2026-90018 CVE-2026-90019 CVE-2026-90020 C=
+VE-2026-90021 CVE-2026-90022 CVE-2026-90023 CVE-2026-90024 CVE-2026-90025 C=
+VE-2026-90026 CVE-2026-90029 CVE-2026-90030 CVE-2026-90031 CVE-2026-90032 C=
+VE-2026-90033 CVE-2026-90034 CVE-2026-90035 CVE-2026-90036 CVE-2026-90037 C=
+VE-2026-90041 CVE-2026-90042 CVE-2026-90044 CVE-2026-90045 CVE-2026-90048 C=
+VE-2026-90049 CVE-2026-90053 CVE-2026-90054 CVE-2026-90055 CVE-2026-90056 C=
+VE-2026-90057 CVE-2026-90058 CVE-2026-90060 CVE-2026-90061 CVE-2026-90062 C=
+VE-2026-90063=0A=
+linux-yocto/6.6: Fix (cont.) CVE-2026-90066 CVE-2026-90067 CVE-2026-90068 C=
+VE-2026-90070 CVE-2026-90071 CVE-2026-90072 CVE-2026-90073 CVE-2026-90074 C=
+VE-2026-90075 CVE-2026-90076 CVE-2026-90078 CVE-2026-90081 CVE-2026-90083 C=
+VE-2026-90084 CVE-2026-90087 CVE-2026-90088 CVE-2026-90090 CVE-2026-90091 C=
+VE-2026-90092 CVE-2026-90093 CVE-2026-90097 CVE-2026-90099 CVE-2026-90102 C=
+VE-2026-90103 CVE-2026-90104 CVE-2026-90105 CVE-2026-90106 CVE-2026-90107 C=
+VE-2026-90108 CVE-2026-90109 CVE-2026-90110 CVE-2026-90111 CVE-2026-90112 C=
+VE-2026-90114 CVE-2026-90115 CVE-2026-90116 CVE-2026-90119 CVE-2026-90122 C=
+VE-2026-90124 CVE-2026-90125 CVE-2026-90126 CVE-2026-90128 CVE-2026-90130 C=
+VE-2026-90135 CVE-2026-90137 CVE-2026-90138 CVE-2026-90139 CVE-2026-90140 C=
+VE-2026-90141 CVE-2026-90143 CVE-2026-90146 CVE-2026-90148 CVE-2026-90149 C=
+VE-2026-90150 CVE-2026-90151 CVE-2026-90152 CVE-2026-90153 CVE-2026-90154 C=
+VE-2026-90155 CVE-2026-90156 CVE-2026-90157 CVE-2026-90158 CVE-2026-90160 C=
+VE-2026-90161 CVE-2026-90162 CVE-2026-90165 CVE-2026-90166 CVE-2026-90167 C=
+VE-2026-90169 CVE-2026-90170 CVE-2026-90174 CVE-2026-90175 CVE-2026-90176 C=
+VE-2026-90179 CVE-2026-90180 CVE-2026-90182 CVE-2026-90183 CVE-2026-90184 C=
+VE-2026-90185 CVE-2026-90186 CVE-2026-90187 CVE-2026-90188 CVE-2026-90189 C=
+VE-2026-90190 CVE-2026-90194 CVE-2026-90196 CVE-2026-90198 CVE-2026-90199 C=
+VE-2026-90200 CVE-2026-90202 CVE-2026-90203 CVE-2026-90204 CVE-2026-90205 C=
+VE-2026-90206 CVE-2026-90207 CVE-2026-90208 CVE-2026-90209 CVE-2026-90213 C=
+VE-2026-90214 CVE-2026-90216 CVE-2026-90218 CVE-2026-90219 CVE-2026-90221 C=
+VE-2026-90222 CVE-2026-90223 CVE-2026-90224 CVE-2026-90225 CVE-2026-90226 C=
+VE-2026-90227 CVE-2026-90228 CVE-2026-90229 CVE-2026-90230 CVE-2026-90232 C=
+VE-2026-90234 CVE-2026-90235 CVE-2026-90245 CVE-2026-90247 CVE-2026-90248 C=
+VE-2026-90249 CVE-2026-90250 CVE-2026-90251 CVE-2026-90253 CVE-2026-90254 C=
+VE-2026-90255 CVE-2026-90256 CVE-2026-90257 CVE-2026-90259 CVE-2026-90262 C=
+VE-2026-90263 CVE-2026-90264 CVE-2026-90265 CVE-2026-90267 CVE-2026-90273 C=
+VE-2026-90274 CVE-2026-90275 CVE-2026-90279 CVE-2026-90280 CVE-2026-90281 C=
+VE-2026-90282 CVE-2026-90283 CVE-2026-90284 CVE-2026-90285 CVE-2026-90286 C=
+VE-2026-90287 CVE-2026-90289 CVE-2026-90290 CVE-2026-90291 CVE-2026-90292 C=
+VE-2026-90293 CVE-2026-90294 CVE-2026-90295 CVE-2026-90296 CVE-2026-90297 C=
+VE-2026-90298 CVE-2026-90300 CVE-2026-90301 CVE-2026-90302 CVE-2026-90303 C=
+VE-2026-90307 CVE-2026-90308 CVE-2026-90309 CVE-2026-90311 CVE-2026-90313 C=
+VE-2026-90314 CVE-2026-90316 CVE-2026-90318 CVE-2026-90319 CVE-2026-90320 C=
+VE-2026-90321 CVE-2026-90322 CVE-2026-90324 CVE-2026-90325 CVE-2026-90326 C=
+VE-2026-90327 CVE-2026-90328 CVE-2026-90329 CVE-2026-90330 CVE-2026-90334 C=
+VE-2026-90335 CVE-2026-90336 CVE-2026-90337 CVE-2026-90341 CVE-2026-90343 C=
+VE-2026-90345 CVE-2026-90346 CVE-2026-90347 CVE-2026-90348 CVE-2026-90352 C=
+VE-2026-90353 CVE-2026-90354 CVE-2026-90357 CVE-2026-90358 CVE-2026-90360 C=
+VE-2026-90361 CVE-2026-90362 CVE-2026-90364 CVE-2026-90365 CVE-2026-90366 C=
+VE-2026-90367 CVE-2026-90368 CVE-2026-90370 CVE-2026-90372 CVE-2026-90374 C=
+VE-2026-90375 CVE-2026-90378 CVE-2026-90382 CVE-2026-90383 CVE-2026-90385 C=
+VE-2026-90386 CVE-2026-90387 CVE-2026-90388 CVE-2026-90391 CVE-2026-90392 C=
+VE-2026-90393 CVE-2026-90394 CVE-2026-90395 CVE-2026-90397 CVE-2026-90398 C=
+VE-2026-90399 CVE-2026-90403 CVE-2026-90404 CVE-2026-90407 CVE-2026-90408 C=
+VE-2026-90410 CVE-2026-90411 CVE-2026-90413 CVE-2026-90414 CVE-2026-90415 C=
+VE-2026-90416 CVE-2026-90417 CVE-2026-90418 CVE-2026-90419 CVE-2026-90420 C=
+VE-2026-90421 CVE-2026-90422 CVE-2026-90431 CVE-2026-90433 CVE-2026-90434 C=
+VE-2026-90435 CVE-2026-92476 CVE-2026-92477 CVE-2026-92480 CVE-2026-92481 C=
+VE-2026-92482 CVE-2026-92484 CVE-2026-92485 CVE-2026-92488 CVE-2026-92489 C=
+VE-2026-92490 CVE-2026-92494 CVE-2026-92495 CVE-2026-92496 CVE-2026-92497 C=
+VE-2026-92498 CVE-2026-92501 CVE-2026-92502 CVE-2026-92503 CVE-2026-92504 C=
+VE-2026-92506 CVE-2026-92507 CVE-2026-92508 CVE-2026-92509 CVE-2026-92510 C=
+VE-2026-92511 CVE-2026-92512 CVE-2026-92514 CVE-2026-92519 CVE-2026-92520 C=
+VE-2026-92521 CVE-2026-92522 CVE-2026-92523 CVE-2026-92524 CVE-2026-92525 C=
+VE-2026-93037 CVE-2026-93039 CVE-2026-93040 CVE-2026-93041 CVE-2026-93042 C=
+VE-2026-93046 CVE-2026-93048 CVE-2026-93049 CVE-2026-93050 CVE-2026-93051 C=
+VE-2026-93052 CVE-2026-93053 CVE-2026-93054 CVE-2026-93055 CVE-2026-93056 C=
+VE-2026-93058 CVE-2026-93061 CVE-2026-93062 CVE-2026-93063 CVE-2026-93064 C=
+VE-2026-93065 CVE-2026-93067 CVE-2026-93072 CVE-2026-93073 CVE-2026-93081 C=
+VE-2026-93083 CVE-2026-93084 CVE-2026-93085 CVE-2026-93086 CVE-2026-93089 C=
+VE-2026-93090 CVE-2026-93092 CVE-2026-93093 CVE-2026-93095 CVE-2026-93097 C=
+VE-2026-93098 CVE-2026-93100 CVE-2026-93101 CVE-2026-93102 CVE-2026-93103 C=
+VE-2026-93104 CVE-2026-93105 CVE-2026-93107 CVE-2026-93108 CVE-2026-93109 C=
+VE-2026-93110 CVE-2026-93114 CVE-2026-93115 CVE-2026-93116 CVE-2026-93117 C=
+VE-2026-93118 CVE-2026-93120 CVE-2026-93122 CVE-2026-93125 CVE-2026-93126 C=
+VE-2026-93128 CVE-2026-93129 CVE-2026-93130 CVE-2026-93131 CVE-2026-93136 C=
+VE-2026-93137 CVE-2026-93138 CVE-2026-93140 CVE-2026-93141 CVE-2026-93142 C=
+VE-2026-93144 CVE-2026-93145 CVE-2026-93146 CVE-2026-93148 CVE-2026-93149 C=
+VE-2026-93150 CVE-2026-93151 CVE-2026-93152 CVE-2026-93155 CVE-2026-93156 C=
+VE-2026-93158 CVE-2026-93159 CVE-2026-93160 CVE-2026-93161 CVE-2026-93163 C=
+VE-2026-93165 CVE-2026-93167 CVE-2026-93168 CVE-2026-93170 CVE-2026-93172 C=
+VE-2026-93174 CVE-2026-93175 CVE-2026-93176 CVE-2026-93177 CVE-2026-93178 C=
+VE-2026-93179 CVE-2026-93182 CVE-2026-93183 CVE-2026-93185 CVE-2026-93186 C=
+VE-2026-93188 CVE-2026-93189 CVE-2026-93190 CVE-2026-93191 CVE-2026-93192 C=
+VE-2026-93196 CVE-2026-93199 CVE-2026-93200 CVE-2026-93202 CVE-2026-93203 C=
+VE-2026-93204 CVE-2026-93205 CVE-2026-93206 CVE-2026-93207 CVE-2026-93208 C=
+VE-2026-93209 CVE-2026-93210 CVE-2026-93213 CVE-2026-93214 CVE-2026-93216 C=
+VE-2026-93219 CVE-2026-93221 CVE-2026-93222 CVE-2026-93223 CVE-2026-93226 C=
+VE-2026-93228 CVE-2026-93231 CVE-2026-93234 CVE-2026-93235 CVE-2026-93236 C=
+VE-2026-93238 CVE-2026-93239 CVE-2026-93240 CVE-2026-93242 CVE-2026-93243 C=
+VE-2026-93244 CVE-2026-93245 CVE-2026-93247 CVE-2026-93250 CVE-2026-93251 C=
+VE-2026-93252 CVE-2026-93256 CVE-2026-93259 CVE-2026-93260 CVE-2026-93261 C=
+VE-2026-93262 CVE-2026-93264 CVE-2026-93268 CVE-2026-93269 CVE-2026-93271 C=
+VE-2026-93272 CVE-2026-93273 CVE-2026-93274 CVE-2026-93278 CVE-2026-93279 C=
+VE-2026-93280 CVE-2026-93281 CVE-2026-93282 CVE-2026-93283 CVE-2026-93285 C=
+VE-2026-93286 CVE-2026-93287 CVE-2026-93288 CVE-2026-93781 CVE-2026-93782 C=
+VE-2026-93783 CVE-2026-93784 CVE-2026-93785 CVE-2026-93786 CVE-2026-93787 C=
+VE-2026-93788 CVE-2026-93789 CVE-2026-93790 CVE-2026-93791 CVE-2026-93792 C=
+VE-2026-93793 CVE-2026-93794 CVE-2026-93795 CVE-2026-93796 CVE-2026-93797 C=
+VE-2026-93798 CVE-2026-93799 CVE-2026-93800 CVE-2026-93801 CVE-2026-93802 C=
+VE-2026-93803 CVE-2026-93804 CVE-2026-93805 CVE-2026-93806 CVE-2026-93807 C=
+VE-2026-93808 CVE-2026-93810 CVE-2026-93811 CVE-2026-93812 CVE-2026-93813 C=
+VE-2026-93814 CVE-2026-93815 CVE-2026-93816 CVE-2026-93817 CVE-2026-93819 C=
+VE-2026-93820 CVE-2026-93821 CVE-2026-93822 CVE-2026-93823 CVE-2026-93824 C=
+VE-2026-93825 CVE-2026-93826 CVE-2026-93828 CVE-2026-93829 CVE-2026-93830 C=
+VE-2026-97407 CVE-2026-97408 CVE-2026-97409 CVE-2026-97411 CVE-2026-97412 C=
+VE-2026-97413 CVE-2026-97415 CVE-2026-97416 CVE-2026-97417 CVE-2026-97418 C=
+VE-2026-97419 CVE-2026-97420 CVE-2026-97421 CVE-2026-97422 CVE-2026-97424 C=
+VE-2026-97425 CVE-2026-97427 CVE-2026-97428 CVE-2026-97429 CVE-2026-97430 C=
+VE-2026-97432 CVE-2026-97434 CVE-2026-97435 CVE-2026-97436 CVE-2026-97437 C=
+VE-2026-97438 CVE-2026-97439 CVE-2026-97440 CVE-2026-97441 CVE-2026-97442 C=
+VE-2026-97444 CVE-2026-97445 CVE-2026-97446 CVE-2026-97448 CVE-2026-97449 C=
+VE-2026-97450 CVE-2026-97451 CVE-2026-97452 CVE-2026-97453 CVE-2026-97454 C=
+VE-2026-97455 CVE-2026-97456 CVE-2026-97472 CVE-2026-97475 CVE-2026-97476 C=
+VE-2026-97477 CVE-2026-97478 CVE-2026-97479 CVE-2026-97480 CVE-2026-97481 C=
+VE-2026-97482 CVE-2026-97483 CVE-2026-97484 CVE-2026-97485 CVE-2026-97486 C=
+VE-2026-97487 CVE-2026-97488 CVE-2026-97489 CVE-2026-97490 CVE-2026-97491 C=
+VE-2026-97492 CVE-2026-97493 CVE-2026-97494 CVE-2026-97495 CVE-2026-97496 C=
+VE-2026-97497 CVE-2026-97500 CVE-2026-97501 CVE-2026-97502 CVE-2026-97503 C=
+VE-2026-97505 CVE-2026-97506 CVE-2026-97507 CVE-2026-97508 CVE-2026-97509 C=
+VE-2026-97510 CVE-2026-97512 CVE-2026-97516 CVE-2026-97517 CVE-2026-97518 C=
+VE-2026-97522 CVE-2026-97523 CVE-2026-97524 CVE-2026-97527 CVE-2026-97528 C=
+VE-2026-97529 CVE-2026-97530 CVE-2026-97531 CVE-2026-97532 CVE-2026-97534 C=
+VE-2026-97535 CVE-2026-97536 CVE-2026-97537 CVE-2026-97539 CVE-2026-97540 C=
+VE-2026-97541 CVE-2026-97542 CVE-2026-97554 CVE-2026-97555 CVE-2026-97556 C=
+VE-2026-97557 CVE-2026-97558 CVE-2026-97559 CVE-2026-97560 CVE-2026-97561 C=
+VE-2026-97562 CVE-2026-97564 CVE-2026-97566 CVE-2026-97567 CVE-2026-97568 C=
+VE-2026-97572 CVE-2026-97573 CVE-2026-97575 CVE-2026-97576 CVE-2026-97577 C=
+VE-2026-97578 CVE-2026-97579 CVE-2026-97581 CVE-2026-97582 CVE-2026-97587 C=
+VE-2026-97592 CVE-2026-97594 CVE-2026-97595 CVE-2026-97596 CVE-2026-97597 C=
+VE-2026-97598 CVE-2026-97599 CVE-2026-97600 CVE-2026-97601 CVE-2026-97602 C=
+VE-2026-97604 CVE-2026-97605 CVE-2026-97607 CVE-2026-97608 CVE-2026-97609 C=
+VE-2026-97611 CVE-2026-97612 CVE-2026-97613 CVE-2026-97615 CVE-2026-97616 C=
+VE-2026-97619 CVE-2026-97899 CVE-2026-97900 CVE-2026-97901 CVE-2026-97904 C=
+VE-2026-97905 CVE-2026-97906 CVE-2026-97907 CVE-2026-97908 CVE-2026-97909 C=
+VE-2026-97910 CVE-2026-97915 CVE-2026-97916 CVE-2026-97917 CVE-2026-97918 C=
+VE-2026-97919 CVE-2026-97920 CVE-2026-97921 CVE-2026-97922 CVE-2026-97923 C=
+VE-2026-97924 CVE-2026-97925 CVE-2026-97926 CVE-2026-97927 CVE-2026-97929 C=
+VE-2026-97930 CVE-2026-97931 CVE-2026-97933 CVE-2026-97934 CVE-2026-97935 C=
+VE-2026-97936 CVE-2026-97938 CVE-2026-97939 CVE-2026-97940 CVE-2026-97945 C=
+VE-2026-97948 CVE-2026-97949 CVE-2026-97950 CVE-2026-97951 CVE-2026-97952 C=
+VE-2026-97953 CVE-2026-97954 CVE-2026-97957 CVE-2026-97958 CVE-2026-97959 C=
+VE-2026-97960=0A=
+linux-yocto/6.6: Fix (cont.) CVE-2026-97961 CVE-2026-97962 CVE-2026-97963 C=
+VE-2026-97964 CVE-2026-97965 CVE-2026-97966 CVE-2026-97969 CVE-2026-97970 C=
+VE-2026-97973 CVE-2026-97975 CVE-2026-97977 CVE-2026-97978 CVE-2026-97979 C=
+VE-2026-97981 CVE-2026-97982 CVE-2026-97984 CVE-2026-97985 CVE-2026-97986 C=
+VE-2026-97987 CVE-2026-97988 CVE-2026-97989 CVE-2026-97990 CVE-2026-97991 C=
+VE-2026-97992 CVE-2026-97993 CVE-2026-97994 CVE-2026-97995 CVE-2026-97997 C=
+VE-2026-97998 CVE-2026-98003 CVE-2026-98006 CVE-2026-98007 CVE-2026-98008 C=
+VE-2026-98009 CVE-2026-98010 CVE-2026-98011 CVE-2026-98012 CVE-2026-98013 C=
+VE-2026-98014 CVE-2026-98015 CVE-2026-98016 CVE-2026-98017 CVE-2026-98019 C=
+VE-2026-98020 CVE-2026-98021 CVE-2026-98022 CVE-2026-98023 CVE-2026-98024 C=
+VE-2026-98025 CVE-2026-98026 CVE-2026-98027 CVE-2026-98030 CVE-2026-98031 C=
+VE-2026-98033 CVE-2026-98034 CVE-2026-98041 CVE-2026-98043 CVE-2026-98046 C=
+VE-2026-98051 CVE-2026-98052 CVE-2026-98055 CVE-2026-98056 CVE-2026-98058 C=
+VE-2026-98063 CVE-2026-98064 CVE-2026-98066 CVE-2026-98067 CVE-2026-98068 C=
+VE-2026-98069 CVE-2026-98070 CVE-2026-98071 CVE-2026-98072 CVE-2026-98073 C=
+VE-2026-98074 CVE-2026-98075 CVE-2026-98076 CVE-2026-98077 CVE-2026-98078 C=
+VE-2026-98079 CVE-2026-98080 CVE-2026-98081 CVE-2026-98082 CVE-2026-98083 C=
+VE-2026-98084 CVE-2026-98085 CVE-2026-98086 CVE-2026-98088 CVE-2026-98089 C=
+VE-2026-98090 CVE-2026-98091 CVE-2026-98092 CVE-2026-98094 CVE-2026-98095 C=
+VE-2026-98096 CVE-2026-98097 CVE-2026-98098 CVE-2026-98099 CVE-2026-98101 C=
+VE-2026-98102 CVE-2026-98103 CVE-2026-98104 CVE-2026-98107 CVE-2026-98108 C=
+VE-2026-98109 CVE-2026-98111 CVE-2026-98113 CVE-2026-98114 CVE-2026-98116 C=
+VE-2026-98121 CVE-2026-98122 CVE-2026-98123 CVE-2026-98124 CVE-2026-98125 C=
+VE-2026-98126 CVE-2026-98127 CVE-2026-98128 CVE-2026-98129 CVE-2026-98130 C=
+VE-2026-98134 CVE-2026-98142 CVE-2026-98148 CVE-2026-98154 CVE-2026-98155 C=
+VE-2026-98156 CVE-2026-98157 CVE-2026-98158 CVE-2026-98159 CVE-2026-98160 C=
+VE-2026-98161 CVE-2026-98162 CVE-2026-98164 CVE-2026-98167 CVE-2026-98168 C=
+VE-2026-98169 CVE-2026-98170 CVE-2026-98171 CVE-2026-98172 CVE-2026-98173 C=
+VE-2026-98174 CVE-2026-98175 CVE-2026-98181 CVE-2026-98185 CVE-2026-98186 C=
+VE-2026-98187 CVE-2026-98188 CVE-2026-98189 CVE-2026-98190 CVE-2026-98191 C=
+VE-2026-98192 CVE-2026-98193 CVE-2026-98194 CVE-2026-98195 CVE-2026-98196 C=
+VE-2026-98197 CVE-2026-98198 CVE-2026-98199 CVE-2026-98200 CVE-2026-98201 C=
+VE-2026-98202 CVE-2026-98203 CVE-2026-98204 CVE-2026-98205 CVE-2026-98206 C=
+VE-2026-98207 CVE-2026-98208 CVE-2026-98209 CVE-2026-98210 CVE-2026-98212 C=
+VE-2026-98213 CVE-2026-98214 CVE-2026-98215 CVE-2026-98216 CVE-2026-98217 C=
+VE-2026-98218 CVE-2026-98221 CVE-2026-98227 CVE-2026-98231 CVE-2026-98232 C=
+VE-2026-98233 CVE-2026-98234 CVE-2026-98236 CVE-2026-98237 CVE-2026-98238 C=
+VE-2026-98239 CVE-2026-98241 CVE-2026-98245 CVE-2026-98246 CVE-2026-98247 C=
+VE-2026-98249 CVE-2026-98251 CVE-2026-98252 CVE-2026-98253 CVE-2026-98255 C=
+VE-2026-98257 CVE-2026-98260 CVE-2026-98261 CVE-2026-98262 CVE-2026-98263 C=
+VE-2026-98264 CVE-2026-98265 CVE-2026-98269 CVE-2026-98270 CVE-2026-98272 C=
+VE-2026-98275 CVE-2026-98276 CVE-2026-98282 CVE-2026-98283 CVE-2026-98287 C=
+VE-2026-98290 CVE-2026-98293 CVE-2026-98298 CVE-2026-98299 CVE-2026-98300 C=
+VE-2026-98301 CVE-2026-98302 CVE-2026-98303 CVE-2026-98306 CVE-2026-98308 C=
+VE-2026-98309 CVE-2026-98311 CVE-2026-98312 CVE-2026-98314 CVE-2026-98316 C=
+VE-2026-98319 CVE-2026-98320 CVE-2026-98322 CVE-2026-98323 CVE-2026-98325 C=
+VE-2026-98326 CVE-2026-98328 CVE-2026-98331 CVE-2026-98336 CVE-2026-98339 C=
+VE-2026-98340 CVE-2026-98342 CVE-2026-98343 CVE-2026-98344 CVE-2026-98345 C=
+VE-2026-98347 CVE-2026-98348 CVE-2026-98349 CVE-2026-98351 CVE-2026-98352 C=
+VE-2026-98354 CVE-2026-98357 CVE-2026-98358 CVE-2026-98359 CVE-2026-98360 C=
+VE-2026-98362 CVE-2026-98363 CVE-2026-98365 CVE-2026-98366 CVE-2026-98367 C=
+VE-2026-98368 CVE-2026-98369 CVE-2026-98370 CVE-2026-98373 CVE-2026-98374 C=
+VE-2026-98375 CVE-2026-98377 CVE-2026-98378 CVE-2026-98379 CVE-2026-98380 C=
+VE-2026-98381 CVE-2026-98382 CVE-2026-98383 CVE-2026-98384 CVE-2026-98386 C=
+VE-2026-98388 CVE-2026-98398 CVE-2026-98399 CVE-2026-98400 CVE-2026-98402 C=
+VE-2026-98404 CVE-2026-98405 CVE-2026-98406 CVE-2026-98407 CVE-2026-98409 C=
+VE-2026-98410 CVE-2026-98413 CVE-2026-98416 CVE-2026-98417 CVE-2026-98419 C=
+VE-2026-98421 CVE-2026-98422 CVE-2026-98423 CVE-2026-98426 CVE-2026-98428 C=
+VE-2026-98429 CVE-2026-98430 CVE-2026-98432 CVE-2026-98433 CVE-2026-98441 C=
+VE-2026-98442 CVE-2026-98443 CVE-2026-98450 CVE-2026-98451 CVE-2026-98453 C=
+VE-2026-98454 CVE-2026-98455 CVE-2026-98456 CVE-2026-98457 CVE-2026-98459 C=
+VE-2026-98460 CVE-2026-98461 CVE-2026-98462 CVE-2026-98464 CVE-2026-98465 C=
+VE-2026-98476 CVE-2026-98477 CVE-2026-98479 CVE-2026-98481 CVE-2026-98482 C=
+VE-2026-98483 CVE-2026-98484 CVE-2026-98485 CVE-2026-98486 CVE-2026-98488 C=
+VE-2026-98489 CVE-2026-98490 CVE-2026-98491 CVE-2026-98493 CVE-2026-98494 C=
+VE-2026-98495 CVE-2026-98498 CVE-2026-98499 CVE-2026-98501 CVE-2026-98502 C=
+VE-2026-98504 CVE-2026-98505 CVE-2026-98507 CVE-2026-98508 CVE-2026-98509 C=
+VE-2026-98511 CVE-2026-98514 CVE-2026-98515 CVE-2026-98516 CVE-2026-98517 C=
+VE-2026-98519 CVE-2026-98521 CVE-2026-98524 CVE-2026-98526 CVE-2026-98527 C=
+VE-2026-98529 CVE-2026-98531 CVE-2026-98532 CVE-2026-98535 CVE-2026-98536 C=
+VE-2026-98537 CVE-2026-98538 CVE-2026-98541 CVE-2026-98544 CVE-2026-98545 C=
+VE-2026-98547 CVE-2026-98548 CVE-2026-98549 CVE-2026-98550 CVE-2026-98553 C=
+VE-2026-98554 CVE-2026-98555 CVE-2026-98559 CVE-2026-98561 CVE-2026-98565 C=
+VE-2026-98567 CVE-2026-98568 CVE-2026-98569 CVE-2026-98572 CVE-2026-98573 C=
+VE-2026-98575 CVE-2026-98576 CVE-2026-98577 CVE-2026-98578 CVE-2026-98579 C=
+VE-2026-98580 CVE-2026-98581 CVE-2026-98582 CVE-2026-98583 CVE-2026-98586 C=
+VE-2026-98588 CVE-2026-98590 CVE-2026-98591 CVE-2026-98593 CVE-2026-98594 C=
+VE-2026-98597 CVE-2026-98602 CVE-2026-98605 CVE-2026-98606 CVE-2026-98607 C=
+VE-2026-98608 CVE-2026-98609 CVE-2026-98610 CVE-2026-98612 CVE-2026-98614 C=
+VE-2026-98620 CVE-2026-98621 CVE-2026-98622 CVE-2026-98623 CVE-2026-98624 C=
+VE-2026-98625 CVE-2026-98626 CVE-2026-98629 CVE-2026-98631 CVE-2026-98632 C=
+VE-2026-98636 CVE-2026-98640 CVE-2026-98643 CVE-2026-98644 CVE-2026-98646 C=
+VE-2026-98647 CVE-2026-98655 CVE-2026-98656 CVE-2026-98657 CVE-2026-98660 C=
+VE-2026-98662 CVE-2026-98663 CVE-2026-98664 CVE-2026-98665 CVE-2026-98666 C=
+VE-2026-98668 CVE-2026-98669 CVE-2026-98670 CVE-2026-98671 CVE-2026-98672 C=
+VE-2026-98677 CVE-2026-98679 CVE-2026-98681 CVE-2026-98686 CVE-2026-98687 C=
+VE-2026-98694 CVE-2026-98695 CVE-2026-98696 CVE-2026-98697 CVE-2026-98698 C=
+VE-2026-98699 CVE-2026-98700 CVE-2026-98701 CVE-2026-98703 CVE-2026-98704 C=
+VE-2026-98705 CVE-2026-98706 CVE-2026-98707 CVE-2026-98708 CVE-2026-98709 C=
+VE-2026-98710 CVE-2026-98711 CVE-2026-98716 CVE-2026-98717 CVE-2026-98721 C=
+VE-2026-98722 CVE-2026-98725 CVE-2026-98726 CVE-2026-98732 CVE-2026-98733 C=
+VE-2026-98734 CVE-2026-98735 CVE-2026-98736 CVE-2026-98737 CVE-2026-98738 C=
+VE-2026-98739 CVE-2026-98741 CVE-2026-98742 CVE-2026-98743 CVE-2026-98744 C=
+VE-2026-98745 CVE-2026-98746 CVE-2026-98748 CVE-2026-98749 CVE-2026-98750 C=
+VE-2026-98751 CVE-2026-98752 CVE-2026-98753 CVE-2026-98754 CVE-2026-98755 C=
+VE-2026-98756 CVE-2026-98757 CVE-2026-98760 CVE-2026-98761 CVE-2026-98762 C=
+VE-2026-98763 CVE-2026-98764 CVE-2026-98765 CVE-2026-98766 CVE-2026-98767 C=
+VE-2026-98768 CVE-2026-98769 CVE-2026-98770 CVE-2026-98771 CVE-2026-98772 C=
+VE-2026-98773 CVE-2026-98775 CVE-2026-98777 CVE-2026-98778 CVE-2026-98779 C=
+VE-2026-98780 CVE-2026-98781 CVE-2026-98782 CVE-2026-98783 CVE-2026-98784 C=
+VE-2026-98785 CVE-2026-98790 CVE-2026-98792 CVE-2026-98793 CVE-2026-98794 C=
+VE-2026-98796 CVE-2026-98798 CVE-2026-98805 CVE-2026-98808 CVE-2026-98809 C=
+VE-2026-98811 CVE-2026-98812 CVE-2026-98819 CVE-2026-98822 CVE-2026-98823 C=
+VE-2026-98825 CVE-2026-98830 CVE-2026-98831 CVE-2026-98833 CVE-2026-98835 C=
+VE-2026-98836 CVE-2026-98837 CVE-2026-98838 CVE-2026-98840 CVE-2026-98846 C=
+VE-2026-98847 CVE-2026-98848 CVE-2026-98850 CVE-2026-98851 CVE-2026-98852 C=
+VE-2026-98854 CVE-2026-98855 CVE-2026-98856 CVE-2026-98857 CVE-2026-98859 C=
+VE-2026-98862 CVE-2026-98872 CVE-2026-98873 CVE-2026-98876 CVE-2026-98877 C=
+VE-2026-98879 CVE-2026-98880 CVE-2026-98881 CVE-2026-98884 CVE-2026-98885 C=
+VE-2026-98886 CVE-2026-98887 CVE-2026-98888 CVE-2026-98889 CVE-2026-98890 C=
+VE-2026-98891 CVE-2026-98892 CVE-2026-98893 CVE-2026-98896 CVE-2026-98898 C=
+VE-2026-98899 CVE-2026-98900 CVE-2026-98901 CVE-2026-98902 CVE-2026-98908 C=
+VE-2026-98909 CVE-2026-98910 CVE-2026-98911 CVE-2026-98912 CVE-2026-98913 C=
+VE-2026-98915 CVE-2026-98916 CVE-2026-98923 CVE-2026-98925 CVE-2026-98931 C=
+VE-2026-98933 CVE-2026-98934 CVE-2026-98935 CVE-2026-98936 CVE-2026-98940 C=
+VE-2026-98944 CVE-2026-98945 CVE-2026-98948 CVE-2026-98950 CVE-2026-98955 C=
+VE-2026-98956 CVE-2026-98959 CVE-2026-98964 CVE-2026-98967 CVE-2026-98968 C=
+VE-2026-98969 CVE-2026-98970 CVE-2026-98971 CVE-2026-98977 CVE-2026-98979 C=
+VE-2026-98981 CVE-2026-98984 CVE-2026-98985 CVE-2026-98990 CVE-2026-98992 C=
+VE-2026-98993 CVE-2026-99002 CVE-2026-99005 CVE-2026-99006 CVE-2026-99007 C=
+VE-2026-99008 CVE-2026-99009 CVE-2026-99010 CVE-2026-99012 CVE-2026-99014 C=
+VE-2026-99015 CVE-2026-99019 CVE-2026-99020 CVE-2026-99022 CVE-2026-99024 C=
+VE-2026-99025 CVE-2026-99027 CVE-2026-99031 CVE-2026-99032 CVE-2026-99033 C=
+VE-2026-99034 CVE-2026-99035 CVE-2026-99036 CVE-2026-99037 CVE-2026-99038 C=
+VE-2026-99039 CVE-2026-99040 CVE-2026-99041 CVE-2026-99043 CVE-2026-99045 C=
+VE-2026-99049 CVE-2026-99052 CVE-2026-99053 CVE-2026-99054 CVE-2026-99056 C=
+VE-2026-99057 CVE-2026-99058 CVE-2026-99059 CVE-2026-99060 CVE-2026-99061 C=
+VE-2026-99063 CVE-2026-99067 CVE-2026-99070 CVE-2026-99071 CVE-2026-99072 C=
+VE-2026-99074 CVE-2026-99077 CVE-2026-99078 CVE-2026-99079 CVE-2026-99080 C=
+VE-2026-99081 CVE-2026-99082 CVE-2026-99083 CVE-2026-99088 CVE-2026-99089 C=
+VE-2026-99090 CVE-2026-99091 CVE-2026-99095 CVE-2026-99100 CVE-2026-99106 C=
+VE-2026-99110 CVE-2026-99112 CVE-2026-99113 CVE-2026-99114 CVE-2026-99115 C=
+VE-2026-99117 CVE-2026-99118 CVE-2026-99121 CVE-2026-99123 CVE-2026-99124 C=
+VE-2026-99126=0A=
+linux-yocto/6.6: Fix (cont.) CVE-2026-99127 CVE-2026-99128 CVE-2026-99130 C=
+VE-2026-99131 CVE-2026-99132 CVE-2026-99133 CVE-2026-99135 CVE-2026-99136 C=
+VE-2026-99138 CVE-2026-99139 CVE-2026-99140 CVE-2026-99142 CVE-2026-99143 C=
+VE-2026-99147 CVE-2026-99150 CVE-2026-99152 CVE-2026-99153 CVE-2026-99154 C=
+VE-2026-99155 CVE-2026-99156 CVE-2026-99157 CVE-2026-99161 CVE-2026-99163 C=
+VE-2026-99165 CVE-2026-99166 CVE-2026-99167 CVE-2026-99169 CVE-2026-99171 C=
+VE-2026-99173 CVE-2026-99174 CVE-2026-99175 CVE-2026-99176 CVE-2026-99179 C=
+VE-2026-99180 CVE-2026-99181 CVE-2026-99182 CVE-2026-99187 CVE-2026-99191 C=
+VE-2026-99192 CVE-2026-99201 CVE-2026-99202 CVE-2026-99203 CVE-2026-99204 C=
+VE-2026-99206 CVE-2026-99211 CVE-2026-99212 CVE-2026-99213 CVE-2026-99216 C=
+VE-2026-99218 CVE-2026-99219 CVE-2026-99220 CVE-2026-99221 CVE-2026-99222 C=
+VE-2026-99223 CVE-2026-99224 CVE-2026-99225 CVE-2026-99226 CVE-2026-99228 C=
+VE-2026-99229 CVE-2026-99233 CVE-2026-99234 CVE-2026-99235 CVE-2026-99236 C=
+VE-2026-99239 CVE-2026-99244 CVE-2026-99245 CVE-2026-99246 CVE-2026-99247 C=
+VE-2026-99249 CVE-2026-99251 CVE-2026-99254 CVE-2026-99255 CVE-2026-99256 C=
+VE-2026-99313 CVE-2026-99999 CVE-2026-100070 CVE-2026-100071 CVE-2026-10007=
+2 CVE-2026-100074 CVE-2026-100075 CVE-2026-100076 CVE-2026-100077 CVE-2026-=
+100078 CVE-2026-100079 CVE-2026-100080 CVE-2026-100081 CVE-2026-100082=0A=
+linux-yocto/6.6: Ignore CVE-2023-7356 CVE-2025-39965 CVE-2026-23295 CVE-202=
+6-31514 CVE-2026-31710 CVE-2026-31775 CVE-2026-43188 CVE-2026-43446 CVE-202=
+6-52960 CVE-2026-72315 CVE-2026-72345 CVE-2026-72493 CVE-2026-74533 CVE-202=
+6-74534 CVE-2026-80543 CVE-2026-80544 CVE-2026-80545 CVE-2026-80546 CVE-202=
+6-80685 CVE-2026-80734 CVE-2026-80927 CVE-2026-80929 CVE-2026-80934 CVE-202=
+6-80936 CVE-2026-80939 CVE-2026-80940 CVE-2026-80942 CVE-2026-80943 CVE-202=
+6-80945 CVE-2026-80946 CVE-2026-80950 CVE-2026-80953 CVE-2026-80954 CVE-202=
+6-80955 CVE-2026-80956 CVE-2026-80957 CVE-2026-80958 CVE-2026-80959 CVE-202=
+6-80960 CVE-2026-80961 CVE-2026-80962 CVE-2026-80970 CVE-2026-80975 CVE-202=
+6-80981 CVE-2026-80985 CVE-2026-80986 CVE-2026-80993 CVE-2026-80995 CVE-202=
+6-80997 CVE-2026-80998 CVE-2026-81004 CVE-2026-81006 CVE-2026-81015 CVE-202=
+6-81018 CVE-2026-89436 CVE-2026-89445 CVE-2026-89446 CVE-2026-89447 CVE-202=
+6-89449 CVE-2026-89450 CVE-2026-89453 CVE-2026-89454 CVE-2026-89455 CVE-202=
+6-89459 CVE-2026-89486 CVE-2026-89499 CVE-2026-89500 CVE-2026-89501 CVE-202=
+6-89502 CVE-2026-89503 CVE-2026-89505 CVE-2026-89506 CVE-2026-89507 CVE-202=
+6-89509 CVE-2026-89513 CVE-2026-89514 CVE-2026-89516 CVE-2026-89517 CVE-202=
+6-89518 CVE-2026-89519 CVE-2026-89521 CVE-2026-89522 CVE-2026-89523 CVE-202=
+6-89529 CVE-2026-89535 CVE-2026-89546 CVE-2026-89556 CVE-2026-89558 CVE-202=
+6-89568 CVE-2026-89570 CVE-2026-89571 CVE-2026-89577 CVE-2026-89578 CVE-202=
+6-89581 CVE-2026-89584 CVE-2026-89588 CVE-2026-89589 CVE-2026-89590 CVE-202=
+6-89591 CVE-2026-89592 CVE-2026-89593 CVE-2026-89600 CVE-2026-89602 CVE-202=
+6-89612 CVE-2026-89613 CVE-2026-89614 CVE-2026-89619 CVE-2026-89620 CVE-202=
+6-89629 CVE-2026-89630 CVE-2026-89635 CVE-2026-89639 CVE-2026-89641 CVE-202=
+6-89646 CVE-2026-89651 CVE-2026-89658 CVE-2026-89660 CVE-2026-89661 CVE-202=
+6-89664 CVE-2026-89667 CVE-2026-89668 CVE-2026-89670 CVE-2026-89677 CVE-202=
+6-89678 CVE-2026-89679 CVE-2026-89681 CVE-2026-89683 CVE-2026-89687 CVE-202=
+6-89688 CVE-2026-89689 CVE-2026-89690 CVE-2026-89691 CVE-2026-89692 CVE-202=
+6-89695 CVE-2026-89698 CVE-2026-89700 CVE-2026-89701 CVE-2026-89703 CVE-202=
+6-89705 CVE-2026-89714 CVE-2026-89715 CVE-2026-89716 CVE-2026-89721 CVE-202=
+6-89727 CVE-2026-89728 CVE-2026-89731 CVE-2026-89734 CVE-2026-89737 CVE-202=
+6-89743 CVE-2026-89745 CVE-2026-89747 CVE-2026-89748 CVE-2026-89754 CVE-202=
+6-89758 CVE-2026-89760 CVE-2026-89764 CVE-2026-89766 CVE-2026-89767 CVE-202=
+6-89768 CVE-2026-89769 CVE-2026-89770 CVE-2026-89771 CVE-2026-89772 CVE-202=
+6-89773 CVE-2026-89774 CVE-2026-89775 CVE-2026-89790 CVE-2026-89791 CVE-202=
+6-89798 CVE-2026-89804 CVE-2026-89805 CVE-2026-89807 CVE-2026-89809 CVE-202=
+6-89812 CVE-2026-89814 CVE-2026-89815 CVE-2026-89819 CVE-2026-89820 CVE-202=
+6-89825 CVE-2026-89826 CVE-2026-89828 CVE-2026-89829 CVE-2026-89830 CVE-202=
+6-89831 CVE-2026-89836 CVE-2026-89841 CVE-2026-89866 CVE-2026-89867 CVE-202=
+6-89868 CVE-2026-89869 CVE-2026-89873 CVE-2026-89875 CVE-2026-89882 CVE-202=
+6-89885 CVE-2026-89886 CVE-2026-89889 CVE-2026-89898 CVE-2026-89904 CVE-202=
+6-89905 CVE-2026-89907 CVE-2026-89908 CVE-2026-89909 CVE-2026-89910 CVE-202=
+6-89911 CVE-2026-89914 CVE-2026-89915 CVE-2026-89916 CVE-2026-89917 CVE-202=
+6-89918 CVE-2026-89919 CVE-2026-89928 CVE-2026-89931 CVE-2026-89935 CVE-202=
+6-89940 CVE-2026-89941 CVE-2026-89942 CVE-2026-89943 CVE-2026-89950 CVE-202=
+6-89963 CVE-2026-89966 CVE-2026-89967 CVE-2026-89971 CVE-2026-89974 CVE-202=
+6-89976 CVE-2026-89977 CVE-2026-89978 CVE-2026-89981 CVE-2026-89985 CVE-202=
+6-89986 CVE-2026-89990 CVE-2026-89991 CVE-2026-89994 CVE-2026-90001 CVE-202=
+6-90004 CVE-2026-90005 CVE-2026-90006 CVE-2026-90008 CVE-2026-90009 CVE-202=
+6-90010 CVE-2026-90012 CVE-2026-90014 CVE-2026-90028 CVE-2026-90038 CVE-202=
+6-90039 CVE-2026-90040 CVE-2026-90043 CVE-2026-90046 CVE-2026-90047 CVE-202=
+6-90051 CVE-2026-90059 CVE-2026-90064 CVE-2026-90065 CVE-2026-90069 CVE-202=
+6-90077 CVE-2026-90079 CVE-2026-90080 CVE-2026-90082 CVE-2026-90085 CVE-202=
+6-90086 CVE-2026-90089 CVE-2026-90094 CVE-2026-90095 CVE-2026-90096 CVE-202=
+6-90100 CVE-2026-90101 CVE-2026-90113 CVE-2026-90117 CVE-2026-90118 CVE-202=
+6-90120 CVE-2026-90121 CVE-2026-90123 CVE-2026-90127 CVE-2026-90131 CVE-202=
+6-90132 CVE-2026-90133 CVE-2026-90134 CVE-2026-90136 CVE-2026-90142 CVE-202=
+6-90144 CVE-2026-90145 CVE-2026-90147 CVE-2026-90159 CVE-2026-90163 CVE-202=
+6-90164 CVE-2026-90171 CVE-2026-90172 CVE-2026-90173 CVE-2026-90177 CVE-202=
+6-90178 CVE-2026-90181 CVE-2026-90191 CVE-2026-90192 CVE-2026-90193 CVE-202=
+6-90195 CVE-2026-90197 CVE-2026-90201 CVE-2026-90210 CVE-2026-90211 CVE-202=
+6-90212 CVE-2026-90215 CVE-2026-90217 CVE-2026-90220 CVE-2026-90231 CVE-202=
+6-90233 CVE-2026-90236 CVE-2026-90238 CVE-2026-90239 CVE-2026-90240 CVE-202=
+6-90241 CVE-2026-90242 CVE-2026-90243 CVE-2026-90244 CVE-2026-90246 CVE-202=
+6-90252 CVE-2026-90258 CVE-2026-90260 CVE-2026-90266 CVE-2026-90268 CVE-202=
+6-90269 CVE-2026-90270 CVE-2026-90271 CVE-2026-90272 CVE-2026-90276 CVE-202=
+6-90277 CVE-2026-90278 CVE-2026-90288 CVE-2026-90299 CVE-2026-90304 CVE-202=
+6-90305 CVE-2026-90306 CVE-2026-90312 CVE-2026-90323 CVE-2026-90331 CVE-202=
+6-90332 CVE-2026-90338 CVE-2026-90339 CVE-2026-90340 CVE-2026-90342 CVE-202=
+6-90344 CVE-2026-90349 CVE-2026-90350 CVE-2026-90351 CVE-2026-90355 CVE-202=
+6-90356 CVE-2026-90363 CVE-2026-90369 CVE-2026-90371 CVE-2026-90376 CVE-202=
+6-90377 CVE-2026-90380 CVE-2026-90381 CVE-2026-90384 CVE-2026-90390 CVE-202=
+6-90396 CVE-2026-90400 CVE-2026-90402 CVE-2026-90405 CVE-2026-90406 CVE-202=
+6-90409 CVE-2026-90412 CVE-2026-90423 CVE-2026-90424 CVE-2026-90425 CVE-202=
+6-90426 CVE-2026-90427 CVE-2026-90428 CVE-2026-90429 CVE-2026-90430 CVE-202=
+6-90432 CVE-2026-92478 CVE-2026-92479 CVE-2026-92483 CVE-2026-92486 CVE-202=
+6-92487 CVE-2026-92492 CVE-2026-92505 CVE-2026-92513 CVE-2026-92515 CVE-202=
+6-92516 CVE-2026-92517 CVE-2026-92518 CVE-2026-93038 CVE-2026-93043 CVE-202=
+6-93044 CVE-2026-93045 CVE-2026-93057 CVE-2026-93059 CVE-2026-93060 CVE-202=
+6-93066 CVE-2026-93068 CVE-2026-93069 CVE-2026-93070 CVE-2026-93071 CVE-202=
+6-93074 CVE-2026-93075 CVE-2026-93076 CVE-2026-93077 CVE-2026-93078 CVE-202=
+6-93079 CVE-2026-93080 CVE-2026-93082 CVE-2026-93094 CVE-2026-93096 CVE-202=
+6-93106 CVE-2026-93111 CVE-2026-93112 CVE-2026-93113 CVE-2026-93119 CVE-202=
+6-93121 CVE-2026-93124 CVE-2026-93127 CVE-2026-93132 CVE-2026-93133 CVE-202=
+6-93134 CVE-2026-93135 CVE-2026-93139 CVE-2026-93143 CVE-2026-93147 CVE-202=
+6-93153 CVE-2026-93157 CVE-2026-93162 CVE-2026-93164 CVE-2026-93166 CVE-202=
+6-93169 CVE-2026-93171 CVE-2026-93173 CVE-2026-93180 CVE-2026-93181 CVE-202=
+6-93187 CVE-2026-93193 CVE-2026-93194 CVE-2026-93195 CVE-2026-93197 CVE-202=
+6-93198 CVE-2026-93201 CVE-2026-93211 CVE-2026-93212 CVE-2026-93215 CVE-202=
+6-93217 CVE-2026-93218 CVE-2026-93220 CVE-2026-93224 CVE-2026-93225 CVE-202=
+6-93227 CVE-2026-93229 CVE-2026-93230 CVE-2026-93232 CVE-2026-93233 CVE-202=
+6-93241 CVE-2026-93246 CVE-2026-93248 CVE-2026-93249 CVE-2026-93253 CVE-202=
+6-93254 CVE-2026-93255 CVE-2026-93257 CVE-2026-93258 CVE-2026-93263 CVE-202=
+6-93265 CVE-2026-93266 CVE-2026-93267 CVE-2026-93270 CVE-2026-93275 CVE-202=
+6-93276 CVE-2026-93277 CVE-2026-93284 CVE-2026-93809 CVE-2026-93818 CVE-202=
+6-93827 CVE-2026-97410 CVE-2026-97414 CVE-2026-97423 CVE-2026-97426 CVE-202=
+6-97431 CVE-2026-97433 CVE-2026-97443 CVE-2026-97447 CVE-2026-97473 CVE-202=
+6-97474 CVE-2026-97498 CVE-2026-97504 CVE-2026-97511 CVE-2026-97513 CVE-202=
+6-97514 CVE-2026-97515 CVE-2026-97519 CVE-2026-97520 CVE-2026-97521 CVE-202=
+6-97525 CVE-2026-97526 CVE-2026-97533 CVE-2026-97538 CVE-2026-97543 CVE-202=
+6-97544 CVE-2026-97545 CVE-2026-97546 CVE-2026-97547 CVE-2026-97548 CVE-202=
+6-97549 CVE-2026-97550 CVE-2026-97551 CVE-2026-97552 CVE-2026-97553 CVE-202=
+6-97569 CVE-2026-97570 CVE-2026-97571 CVE-2026-97574 CVE-2026-97580 CVE-202=
+6-97583 CVE-2026-97584 CVE-2026-97585 CVE-2026-97586 CVE-2026-97588 CVE-202=
+6-97589 CVE-2026-97590 CVE-2026-97591 CVE-2026-97593 CVE-2026-97603 CVE-202=
+6-97606 CVE-2026-97610 CVE-2026-97614 CVE-2026-97617 CVE-2026-97620 CVE-202=
+6-97621 CVE-2026-97902 CVE-2026-97903 CVE-2026-97911 CVE-2026-97912 CVE-202=
+6-97913 CVE-2026-97914 CVE-2026-97928 CVE-2026-97932 CVE-2026-97937 CVE-202=
+6-97941 CVE-2026-97942 CVE-2026-97943 CVE-2026-97944 CVE-2026-97946 CVE-202=
+6-97947 CVE-2026-97955 CVE-2026-97956 CVE-2026-97967 CVE-2026-97968 CVE-202=
+6-97971 CVE-2026-97972 CVE-2026-97974 CVE-2026-97976 CVE-2026-97980 CVE-202=
+6-97983 CVE-2026-97996 CVE-2026-98000 CVE-2026-98001 CVE-2026-98002 CVE-202=
+6-98004 CVE-2026-98005 CVE-2026-98018 CVE-2026-98028 CVE-2026-98029 CVE-202=
+6-98032 CVE-2026-98035 CVE-2026-98036 CVE-2026-98037 CVE-2026-98038 CVE-202=
+6-98039 CVE-2026-98040 CVE-2026-98042 CVE-2026-98044 CVE-2026-98045 CVE-202=
+6-98047 CVE-2026-98048 CVE-2026-98049 CVE-2026-98050 CVE-2026-98053 CVE-202=
+6-98054 CVE-2026-98057 CVE-2026-98059 CVE-2026-98060 CVE-2026-98061 CVE-202=
+6-98062 CVE-2026-98065 CVE-2026-98093 CVE-2026-98105 CVE-2026-98106 CVE-202=
+6-98110 CVE-2026-98112 CVE-2026-98117 CVE-2026-98118 CVE-2026-98119 CVE-202=
+6-98120 CVE-2026-98132 CVE-2026-98133 CVE-2026-98135 CVE-2026-98136 CVE-202=
+6-98137 CVE-2026-98138 CVE-2026-98139 CVE-2026-98140 CVE-2026-98141 CVE-202=
+6-98143 CVE-2026-98144 CVE-2026-98145 CVE-2026-98146 CVE-2026-98147 CVE-202=
+6-98149 CVE-2026-98150 CVE-2026-98151 CVE-2026-98152 CVE-2026-98153 CVE-202=
+6-98163 CVE-2026-98166 CVE-2026-98178 CVE-2026-98183 CVE-2026-98184 CVE-202=
+6-98219 CVE-2026-98220 CVE-2026-98223 CVE-2026-98224 CVE-2026-98225 CVE-202=
+6-98226 CVE-2026-98228 CVE-2026-98230 CVE-2026-98235 CVE-2026-98240 CVE-202=
+6-98242 CVE-2026-98243 CVE-2026-98244 CVE-2026-98250 CVE-2026-98256 CVE-202=
+6-98258 CVE-2026-98259 CVE-2026-98267 CVE-2026-98268 CVE-2026-98274 CVE-202=
+6-98277 CVE-2026-98278 CVE-2026-98280 CVE-2026-98281 CVE-2026-98291 CVE-202=
+6-98296 CVE-2026-98297 CVE-2026-98305 CVE-2026-98310 CVE-2026-98315 CVE-202=
+6-98318 CVE-2026-98324 CVE-2026-98346 CVE-2026-98350 CVE-2026-98356 CVE-202=
+6-98361 CVE-2026-98371 CVE-2026-98372 CVE-2026-98376 CVE-2026-98385 CVE-202=
+6-98389 CVE-2026-98390 CVE-2026-98391 CVE-2026-98392 CVE-2026-98395 CVE-202=
+6-98396 CVE-2026-98397 CVE-2026-98408 CVE-2026-98411 CVE-2026-98412 CVE-202=
+6-98414 CVE-2026-98415=0A=
+linux-yocto/6.6: Ignore (cont.) CVE-2026-98418 CVE-2026-98431 CVE-2026-9843=
+4 CVE-2026-98436 CVE-2026-98437 CVE-2026-98438 CVE-2026-98440 CVE-2026-9844=
+4 CVE-2026-98445 CVE-2026-98446 CVE-2026-98447 CVE-2026-98448 CVE-2026-9846=
+3 CVE-2026-98467 CVE-2026-98468 CVE-2026-98469 CVE-2026-98470 CVE-2026-9847=
+2 CVE-2026-98474 CVE-2026-98475 CVE-2026-98478 CVE-2026-98480 CVE-2026-9848=
+7 CVE-2026-98492 CVE-2026-98496 CVE-2026-98497 CVE-2026-98500 CVE-2026-9851=
+0 CVE-2026-98512 CVE-2026-98513 CVE-2026-98518 CVE-2026-98520 CVE-2026-9852=
+2 CVE-2026-98523 CVE-2026-98528 CVE-2026-98530 CVE-2026-98533 CVE-2026-9853=
+4 CVE-2026-98540 CVE-2026-98542 CVE-2026-98543 CVE-2026-98546 CVE-2026-9855=
+2 CVE-2026-98557 CVE-2026-98560 CVE-2026-98562 CVE-2026-98563 CVE-2026-9856=
+4 CVE-2026-98566 CVE-2026-98570 CVE-2026-98571 CVE-2026-98574 CVE-2026-9858=
+4 CVE-2026-98585 CVE-2026-98587 CVE-2026-98592 CVE-2026-98595 CVE-2026-9859=
+6 CVE-2026-98600 CVE-2026-98601 CVE-2026-98603 CVE-2026-98604 CVE-2026-9861=
+1 CVE-2026-98613 CVE-2026-98615 CVE-2026-98616 CVE-2026-98617 CVE-2026-9861=
+8 CVE-2026-98619 CVE-2026-98627 CVE-2026-98630 CVE-2026-98633 CVE-2026-9863=
+5 CVE-2026-98637 CVE-2026-98638 CVE-2026-98639 CVE-2026-98641 CVE-2026-9864=
+5 CVE-2026-98648 CVE-2026-98649 CVE-2026-98650 CVE-2026-98651 CVE-2026-9865=
+3 CVE-2026-98658 CVE-2026-98659 CVE-2026-98667 CVE-2026-98673 CVE-2026-9867=
+4 CVE-2026-98675 CVE-2026-98676 CVE-2026-98678 CVE-2026-98680 CVE-2026-9868=
+9 CVE-2026-98690 CVE-2026-98691 CVE-2026-98692 CVE-2026-98693 CVE-2026-9870=
+2 CVE-2026-98712 CVE-2026-98713 CVE-2026-98718 CVE-2026-98719 CVE-2026-9872=
+3 CVE-2026-98724 CVE-2026-98727 CVE-2026-98728 CVE-2026-98729 CVE-2026-9873=
+0 CVE-2026-98731 CVE-2026-98759 CVE-2026-98774 CVE-2026-98776 CVE-2026-9878=
+7 CVE-2026-98788 CVE-2026-98791 CVE-2026-98804 CVE-2026-98806 CVE-2026-9881=
+3 CVE-2026-98817 CVE-2026-98818 CVE-2026-98821 CVE-2026-98832 CVE-2026-9884=
+1 CVE-2026-98842 CVE-2026-98843 CVE-2026-98844 CVE-2026-98845 CVE-2026-9884=
+9 CVE-2026-98858 CVE-2026-98860 CVE-2026-98861 CVE-2026-98864 CVE-2026-9886=
+5 CVE-2026-98866 CVE-2026-98867 CVE-2026-98868 CVE-2026-98869 CVE-2026-9887=
+0 CVE-2026-98871 CVE-2026-98874 CVE-2026-98875 CVE-2026-98878 CVE-2026-9888=
+2 CVE-2026-98883 CVE-2026-98894 CVE-2026-98895 CVE-2026-98905 CVE-2026-9890=
+7 CVE-2026-98918 CVE-2026-98919 CVE-2026-98920 CVE-2026-98921 CVE-2026-9892=
+2 CVE-2026-98927 CVE-2026-98928 CVE-2026-98939 CVE-2026-98942 CVE-2026-9894=
+9 CVE-2026-98952 CVE-2026-98953 CVE-2026-98958 CVE-2026-98960 CVE-2026-9896=
+1 CVE-2026-98962 CVE-2026-98963 CVE-2026-98965 CVE-2026-98973 CVE-2026-9897=
+4 CVE-2026-98976 CVE-2026-98982 CVE-2026-98986 CVE-2026-98987 CVE-2026-9898=
+8 CVE-2026-98991 CVE-2026-98994 CVE-2026-98995 CVE-2026-98997 CVE-2026-9899=
+8 CVE-2026-98999 CVE-2026-99000 CVE-2026-99001 CVE-2026-99003 CVE-2026-9900=
+4 CVE-2026-99011 CVE-2026-99013 CVE-2026-99016 CVE-2026-99017 CVE-2026-9901=
+8 CVE-2026-99023 CVE-2026-99028 CVE-2026-99029 CVE-2026-99030 CVE-2026-9904=
+2 CVE-2026-99044 CVE-2026-99046 CVE-2026-99047 CVE-2026-99048 CVE-2026-9905=
+0 CVE-2026-99051 CVE-2026-99055 CVE-2026-99062 CVE-2026-99064 CVE-2026-9906=
+5 CVE-2026-99066 CVE-2026-99068 CVE-2026-99069 CVE-2026-99073 CVE-2026-9907=
+5 CVE-2026-99084 CVE-2026-99085 CVE-2026-99086 CVE-2026-99092 CVE-2026-9909=
+3 CVE-2026-99094 CVE-2026-99096 CVE-2026-99097 CVE-2026-99098 CVE-2026-9909=
+9 CVE-2026-99101 CVE-2026-99102 CVE-2026-99103 CVE-2026-99104 CVE-2026-9910=
+5 CVE-2026-99107 CVE-2026-99108 CVE-2026-99111 CVE-2026-99116 CVE-2026-9911=
+9 CVE-2026-99120 CVE-2026-99125 CVE-2026-99129 CVE-2026-99134 CVE-2026-9913=
+7 CVE-2026-99141 CVE-2026-99144 CVE-2026-99145 CVE-2026-99148 CVE-2026-9914=
+9 CVE-2026-99151 CVE-2026-99158 CVE-2026-99159 CVE-2026-99160 CVE-2026-9916=
+2 CVE-2026-99164 CVE-2026-99168 CVE-2026-99170 CVE-2026-99177 CVE-2026-9918=
+3 CVE-2026-99184 CVE-2026-99185 CVE-2026-99186 CVE-2026-99188 CVE-2026-9919=
+0 CVE-2026-99193 CVE-2026-99194 CVE-2026-99195 CVE-2026-99196 CVE-2026-9919=
+7 CVE-2026-99198 CVE-2026-99199 CVE-2026-99200 CVE-2026-99205 CVE-2026-9920=
+7 CVE-2026-99208 CVE-2026-99209 CVE-2026-99210 CVE-2026-99214 CVE-2026-9922=
+7 CVE-2026-99230 CVE-2026-99231 CVE-2026-99232 CVE-2026-99237 CVE-2026-9923=
+8 CVE-2026-99240 CVE-2026-99241 CVE-2026-99242 CVE-2026-99248 CVE-2026-9925=
+0 CVE-2026-99253 CVE-2026-99257 CVE-2026-99258 CVE-2026-99259 CVE-2026-9926=
+0 CVE-2026-99261 CVE-2026-99269 CVE-2026-99276 CVE-2026-99277 CVE-2026-9927=
+8 CVE-2026-99279 CVE-2026-99280 CVE-2026-99286 CVE-2026-99289 CVE-2026-9929=
+1 CVE-2026-99293 CVE-2026-99301 CVE-2026-99321 CVE-2026-99322 CVE-2026-9932=
+5 CVE-2026-99326 CVE-2026-99329 CVE-2026-99332 CVE-2026-99335 CVE-2026-9933=
+6 CVE-2026-99337 CVE-2026-99338 CVE-2026-99340 CVE-2026-99356 CVE-2026-9935=
+9 CVE-2026-99364 CVE-2026-99372 CVE-2026-99373 CVE-2026-99374 CVE-2026-9938=
+6 CVE-2026-99390 CVE-2026-99391 CVE-2026-99392 CVE-2026-99393 CVE-2026-9939=
+4 CVE-2026-99397 CVE-2026-99398 CVE-2026-99401 CVE-2026-99402 CVE-2026-9940=
+5 CVE-2026-99406 CVE-2026-99407 CVE-2026-99408 CVE-2026-99409 CVE-2026-9941=
+0 CVE-2026-99411 CVE-2026-99412 CVE-2026-99421 CVE-2026-99435 CVE-2026-9943=
+6 CVE-2026-99437 CVE-2026-99439 CVE-2026-99440 CVE-2026-99442 CVE-2026-9944=
+3 CVE-2026-99445 CVE-2026-99447 CVE-2026-99450 CVE-2026-99457 CVE-2026-9945=
+8 CVE-2026-99459 CVE-2026-99462 CVE-2026-99463 CVE-2026-99472 CVE-2026-9947=
+3 CVE-2026-99476 CVE-2026-99477 CVE-2026-99478 CVE-2026-99480 CVE-2026-9948=
+1 CVE-2026-99485 CVE-2026-99486 CVE-2026-99487 CVE-2026-99498 CVE-2026-9949=
+9 CVE-2026-99500 CVE-2026-99501 CVE-2026-99502 CVE-2026-99504 CVE-2026-9951=
+5 CVE-2026-99517 CVE-2026-99518 CVE-2026-99519 CVE-2026-99520 CVE-2026-9952=
+3 CVE-2026-99524 CVE-2026-99527 CVE-2026-99530 CVE-2026-99533 CVE-2026-9953=
+6 CVE-2026-99553 CVE-2026-99559 CVE-2026-99560 CVE-2026-99562 CVE-2026-9956=
+3 CVE-2026-99564 CVE-2026-99572 CVE-2026-99580 CVE-2026-99581 CVE-2026-9958=
+4 CVE-2026-99585 CVE-2026-99592 CVE-2026-99595 CVE-2026-99605 CVE-2026-9961=
+2 CVE-2026-99615 CVE-2026-99621 CVE-2026-99622 CVE-2026-99623 CVE-2026-9962=
+4 CVE-2026-99626 CVE-2026-99627 CVE-2026-99630 CVE-2026-99631 CVE-2026-9963=
+6 CVE-2026-99639 CVE-2026-99640 CVE-2026-99641 CVE-2026-99642 CVE-2026-9964=
+5 CVE-2026-99647 CVE-2026-99648 CVE-2026-99649 CVE-2026-99652 CVE-2026-9965=
+3 CVE-2026-99663 CVE-2026-99664 CVE-2026-99666 CVE-2026-99667 CVE-2026-9966=
+8 CVE-2026-99681 CVE-2026-99686 CVE-2026-99699 CVE-2026-99700 CVE-2026-9970=
+2 CVE-2026-99705 CVE-2026-99706 CVE-2026-99708 CVE-2026-99714 CVE-2026-9971=
+5 CVE-2026-99716 CVE-2026-99720 CVE-2026-99724 CVE-2026-99726 CVE-2026-9972=
+7 CVE-2026-99728 CVE-2026-99733 CVE-2026-99737 CVE-2026-99738 CVE-2026-9973=
+9 CVE-2026-99745 CVE-2026-99746 CVE-2026-99747 CVE-2026-99755 CVE-2026-9976=
+2 CVE-2026-99766 CVE-2026-99767 CVE-2026-99769 CVE-2026-99772 CVE-2026-9977=
+6 CVE-2026-99777 CVE-2026-99778 CVE-2026-99779 CVE-2026-99780 CVE-2026-9978=
+1 CVE-2026-99782 CVE-2026-99783 CVE-2026-99787 CVE-2026-99789 CVE-2026-9979=
+0 CVE-2026-99795 CVE-2026-99800 CVE-2026-99801 CVE-2026-99802 CVE-2026-9980=
+3 CVE-2026-100073=0A=
+mesa: Fix CVE-2026-40393=0A=
+nasm: Fix CVE-2026-6067 CVE-2026-6068=0A=
+openssh: Fix CVE-2026-73281 CVE-2026-73282 CVE-2026-73283 CVE-2026-123158=
+=0A=
+openssh: Ignore CVE-2026-55653 CVE-2026-55654 CVE-2026-55655=0A=
+openssl: Fix CVE-2026-35189 CVE-2026-35191 CVE-2026-42772 CVE-2026-54872 CV=
+E-2026-54873 CVE-2026-54875 CVE-2026-72897 CVE-2026-75804 CVE-2026-75805 CV=
+E-2026-75806 CVE-2026-77696 CVE-2026-84782 CVE-2026-84784=0A=
+popt: Fix CVE-2026-18739 CVE-2026-18743 CVE-2026-18839=0A=
+python3: Fix CVE-2024-3220 CVE-2026-15310 CVE-2026-15806 CVE-2026-17084 CVE=
+-2026-19445 CVE-2026-19553 CVE-2026-19672 CVE-2026-77214 CVE-2026-82049 CVE=
+-2026-87910 CVE-2026-102633 CVE-2026-114583 CVE-2026-115557=0A=
+python3-click: Fix CVE-2026-7246=0A=
+python3-py: ignore CVE-2022-42969=0A=
+python3-urllib3: Fix CVE-2026-97687 CVE-2026-97689=0A=
+ruby: Fix CVE-2026-97229=0A=
+speex: Fix CVE-2026-116741=0A=
+sqlite3: Fix CVE-2026-119371 CVE-2026-119372 CVE-2026-119373 CVE-2026-11937=
+4 CVE-2026-119375 CVE-2026-119376 CVE-2026-119377 CVE-2026-119378 CVE-2026-=
+119379 CVE-2026-119591=0A=
+systemd: Fix CVE-2026-4105=0A=
+util-linux: Fix CVE-2026-53612 CVE-2026-53613 CVE-2026-53614 CVE-2026-53615=
+ CVE-2026-76642 CVE-2026-78408 CVE-2026-78410=0A=
+vim: Fix CVE-2026-73076=0A=
+vim: Ignore CVE-2026-51400 CVE-2026-51401=0A=
+=0A=
+=0A=
+---------------=0A=
+Fixes=0A=
+---------------=0A=
+aspell: Backport a fix to build with gcc-15/clang-19=0A=
+aspell: upgrade to 0.60.8.3=0A=
+bitbake: prserv: commit new revisions when a request succeeds=0A=
+build-appliance-image: Update to scarthgap head revisions=0A=
+ca-certificates: Disable compromised CA certificates=0A=
+connman: fix syslog identity with glibc=0A=
+contributor-guide: Adopt new AI-Assisted Contribution Policy=0A=
+devtool: standard: fix update-recipe/finish --initial-rev override=0A=
+docs-wide: convert diagrams that use Nimbus Roman to use Nimbus Sans=0A=
+glibc: add tests for CVE-2026-77117 and CVE-2026-80489.=0A=
+glibc: stable 2.39 branch updates to b7a0de2c8f=0A=
+gstreamer1.0: disable an intermittently failing test=0A=
+gstreamer: skip test_queue:test_leaky_downstream test as it's flakey=0A=
+kernel-dev/maint-appx.rst: fix the kernel cache repository name =0A=
+libaio: update SRC_URI=0A=
+libpcre2: update to latest release branch hash 50b3c0d7ce=0A=
+libpng: patch CVE-2026-33416 regression=0A=
+linux-yocto/6.6: aufs: refresh to upstream aufs6.6.84=0A=
+linux-yocto/6.6: perf cs-etm: fix a compilation issue in cs_etm_decoder__se=
+t_tid()=0A=
+linux-yocto/6.6: update to v6.6.162=0A=
+migration-guide: add release notes for 5.0.21=0A=
+migration-guides/release-notes-5.0.17.rst: fix the oecore download URL=0A=
+oeqa/selftest/devtool: cover update-recipe --initial-rev=0A=
+oeqa/selftest/recipetool: Update create_go test.=0A=
+openssl: upgrade to 3.5.9=0A=
+poky.conf: Bump version for 5.0.22 release=0A=
+populate_sdk_ext: Fix locale error handling in SDK=0A=
+pseudo: Upgrade to 1.9.12+git=0A=
+python3-certifi: correct license to MPL-2.0=0A=
+python3-certifi: upgrade to 2026.10.19=0A=
+python3-py: correct CVE_PRODUCT mapping=0A=
+python3-pyelftools: add python3-logging to RDEPENDS=0A=
+python3: upgrade to 3.12.16=0A=
+qemu: restore 64-bit file lock handling for 32-bit guests=0A=
+README.hardware.md: Add scarthgap subject-prefix to git-send-email suggesti=
+on=0A=
+ref-manual/release-process.rst: add textual legend=0A=
+ref-manual/svg/releases.svg: update diagram=0A=
+ref-manual: drop "partition" as a wic kickstart command=0A=
+ruby: Upgrade to 3.3.14=0A=
+rust-llvm: build and install the LLVM shared library=0A=
+rust-llvm: Disable libedit=0A=
+rust: enable dynamic LLVM linking by default=0A=
+scripts/install-buildtools: Update to 5.0.21=0A=
+shadow-native: Disable syslog usage=0A=
+standards.md: recommend Nimbus Sans instead of Nimbus Roman=0A=
+standards.md: update our admonitions encouraged usage =0A=
+systemd: replace a bunch of assert() with friendlier checks=0A=
+systemd: try AT_EMPTY_PATH for access_fd() first=0A=
+theme_overrides.css: rework admonition colors=0A=
+tzdata/tzcode-native: upgrade to 2026f=0A=
+util-linux: patch CVE-2024-28085 regression=0A=
+yocto-bsps: update to v6.6.162=0A=
+=0A=
+=0A=
